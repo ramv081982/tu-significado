@@ -32,6 +32,11 @@ const orgSchema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="google-adsense-account" content={SITE.adsenseId} />
+    <script
+      async
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseId}`}
+      crossorigin="anonymous"
+    ></script>
     <link rel="canonical" href={canonicalUrl} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
