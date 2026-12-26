@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SymbolGlyph from '../../components/SymbolGlyph';
+import { SYMBOL_CATEGORIES } from '../../data/categories';
+import { getSymbolsByCategory } from '../../data/symbols';
+import type { SymbolCategoryMeta } from '../../data/types';
+
+export function getStaticPaths() {
+  return SYMBOL_CATEGORIES.map((category) => ({
+    params: { id: category.id },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: SymbolCategoryMeta;
+}
+
+const { category } = Astro.props;
+const symbols = getSymbolsByCategory(category.id);
+
+const SEO_COPY: Record<string, { h1: string; title: string; desc: string; tip: string }> = {
+  'tablero-auto': {
+    h1: 'Luces y Testigos del Tablero del Auto (ISO 2575)',
+    title: 'Luces y Testigos del Tablero del Auto: Significado Completo | TuSignificado',
+    desc: 'Guía visual de los 32 testigos del tablero del carro (rojos, amarillos, verdes y azules). Descubre qué significa cada luz y cuándo detener el motor.',
+    tip: 'Regla universal de color: Rojo exige detenerte de forma segura, Ámbar indica revisar pronto en taller, y Verde o Azul solo confirma un sistema encendido.',
+  },
+  'etiquetas-ropa': {
+    h1: 'Símbolos de Lavado y Etiquetas de Ropa (ISO 3758)',
+    title: 'Símbolos de Lavado de Ropa: Significado de Etiquetas ISO 3758 | TuSignificado',
+    desc: 'Aprende a leer los 26 símbolos de etiquetas de ropa: cubeta de lavado, temperaturas 30°C-95°C, secadora, plancha, lejía y tintorería.',
+    tip: 'Cada forma controla un paso distinto: Cubeta = lavar, Triángulo = lejía/cloro, Cuadrado = secar, Plancha = planchar y Círculo = tintorería.',
+  },
+  electrodomesticos: {
+    h1: 'Símbolos del Horno, Lavadora y Aire Acondicionado (IEC 60417)',
+    title: 'Símbolos del Horno y Aire Acondicionado: Guía Visual | TuSignificado',
+    desc: 'Significado de los 24 íconos de hornos eléctricos (grill, convección, pirólisis), control de aire acondicionado (frío, gota, calor) y lavadoras.',
+    tip: 'Para hornear en varias bandejas usa Convección (ventilador); en el aire acondicionado, el modo Gota (Dry) quita la humedad gastando menos energía.',
+  },
+  'plasticos-reciclaje': {
+    h1: 'Símbolos de Reciclaje y Plásticos del 1 al 7 (RIC / SPI)',
+    title: 'Plásticos del 1 al 7: Significado, Microondas y Reciclaje | TuSignificado',
+    desc: 'Descubre qué significa cada número dentro del triángulo de reciclaje (1 PET a 7 Otros), cuáles plásticos son seguros para microondas y cuáles evitar.',
+    tip: 'El plástico #5 (PP) es el más seguro para microondas y alimentos calientes. Evita calentar envases #3 (PVC) y #6 (PS / unicel).',
+  },
+  'empaques-cosmeticos': {
+    h1: 'Símbolos de Cosméticos (PAO 6M/12M), Envíos y Empaques',
+    title: 'Símbolos en Cosméticos y Cajas de Envío: Guía ISO 780 y PAO | TuSignificado',
+    desc: 'Significado del tarro abierto 6M/12M (PAO), reloj de arena, marcado CE, contenedor tachado RAEE y símbolos de manipulación en cajas.',
+    tip: 'El tarro abierto (6M, 12M, 24M) indica los meses que dura el producto tras abrirlo por primera vez, distinto a la fecha de caducidad cerrada.',
+  },
+  'seguridad-iso': {
+    h1: 'Señales de Seguridad, Peligro y Emergencia (ISO 7010)',
+    title: 'Señales de Seguridad ISO 7010: Advertencia, Prohibición y Salida | TuSignificado',
+    desc: 'Catálogo visual de las 14 señales internacionales de seguridad industrial y edificios: riesgo eléctrico, inflamable, tóxico, prohibición y evacuación.',
+    tip: 'Triángulo amarillo = Advertencia de peligro, Círculo rojo = Prohibición, Círculo azul = Uso obligatorio y Cuadrado verde = Evacuación segura.',
+  },
+};
+
+const meta = SEO_COPY[category.id];
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: meta.h1,
+  numberOfItems: symbols.length,
+  itemListElement: symbols.map((s, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: s.name,
+    url: `https://tusignificado.online/simbolo/${s.slug}/`,
+  })),
+};
+---
+
+<BaseLayout title={meta.title} description={meta.desc} schemaJson={itemListSchema}>
+  <section class="ts-section" style="padding-top: 28px;">
+    <div class="ts-container">
+      <nav aria-label="Ruta de navegación" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 14px;">
+        <a href="/">Inicio</a> / <a href="/simbolos/">Categorías</a> / <span>{category.shortName}</span>
+      </nav>
+
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px;">
+        <div>
+          <span class="ts-kicker">{category.standard} · {symbols.length} símbolos verificados</span>
+          <h1 style="font-size: clamp(1.75rem, 3vw, 2.4rem); margin-bottom: 10px;">{meta.h1}</h1>
+          <p style="margin: 0; color: var(--ink-muted); max-width: 68ch;">{category.description}</p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href={`/decodificador/?cat=${category.id}`} class="ts-btn-primary">Filtrar en Decodificador →</a>
+          <a href="/simuladores/" class="ts-btn-outline">Probar Simuladores</a>
+        </div>
+      </div>
+
+      <div class="ts-spec-card" style="margin-bottom: 24px; border-left: 4px solid var(--accent); padding: 16px 20px;">
+        <strong style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent); text-transform: uppercase;">
+          Regla rápida para memorizar
+        </strong>
+        <p style="margin: 6px 0 0; font-size: 0.94rem; color: var(--ink);">{meta.tip}</p>
+      </div>
+
+      <div class="ts-symbol-grid">
+        {symbols.map((sym) => (
+          <a href={`/simbolo/${sym.slug}/`} class="ts-symbol-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+              <div class={`ts-glyph-box ${category.darkSurface ? 'led-well' : ''}`}>
+                <SymbolGlyph glyph={sym.glyph} color={sym.color} size={44} darkSurface={category.darkSurface} />
+              </div>
+              <span
+                class={`ts-mono-badge ${
+                  sym.urgency === 'critico'
+                    ? 'ts-badge-crit'
+                    : sym.urgency === 'precaucion'
+                      ? 'ts-badge-warn'
+                      : 'ts-badge-info'
+                }`}
+              >
+                {sym.urgency === 'critico' ? 'Crítico' : sym.urgency === 'precaucion' ? 'Aviso' : 'Info'}
+              </span>
+            </div>
+            <div>
+              <strong style="display: block; font-size: 0.98rem; font-family: var(--font-display);">
+                {sym.name}
+              </strong>
+              <span class="ts-card-summary" style="color: var(--ink-muted);">
+                {sym.summary}
+              </span>
+            </div>
+            <span style="margin-top: auto; font-size: 0.74rem; font-weight: 600; color: var(--accent);">
+              {sym.standard} · Ver ficha →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -6,7 +6,17 @@ import { SYMBOLS_PLASTICS } from '../data/symbolsPlastics';
 import { URGENCY_LABELS } from '../data/categories';
 import SymbolGlyph from './SymbolGlyph';
 
-type SimTab = 'tablero' | 'ropa' | 'horno-plasticos';
+type SimTab = 'tablero' | 'ropa' | 'horno-plasticos' | 'aire';
+
+const AC_TIPS: Record<string, { temp: string; energy: string; ideal: string }> = {
+  'aire-modo-frio-cool': { temp: '23 °C - 25 °C', energy: 'Consumo medio-alto', ideal: 'Días calurosos secos; cada grado debajo de 22 °C sube ~7% el gasto eléctrico.' },
+  'aire-modo-calor-heat': { temp: '20 °C - 22 °C', energy: 'Consumo medio', ideal: 'Invierno o mañanas frías; tarda 2-3 minutos en precalentar antes de soplar aire tibio.' },
+  'aire-modo-seco-deshumidificador': { temp: '24 °C - 26 °C', energy: 'Bajo consumo (Ahorro)', ideal: 'Climas húmedos o bochorno; quita sensación pegajosa gastando menos que Cool.' },
+  'aire-modo-ventilador-fan': { temp: 'Ambiente', energy: 'Muy bajo consumo', ideal: 'Circular aire sin encender el compresor; ideal en noches frescas.' },
+  'aire-modo-automatico': { temp: '24 °C fijo', energy: 'Consumo variable', ideal: 'El equipo decide frío o calor según el sensor de la habitación.' },
+  'aire-modo-sueno-sleep': { temp: 'Sube 1 °C/h', energy: 'Bajo consumo nocturno', ideal: 'Dormir sin resfriarse ni ruido fuerte; ajusta la temperatura gradualmente.' },
+  'aire-oscilacion-swing': { temp: 'Flujo móvil', energy: 'Sin costo extra', ideal: 'Reparte el aire de forma uniforme para evitar chorro directo al cuerpo.' },
+};
 
 const QUIZ_POOL = SYMBOLS_AUTO.slice(0, 14);
 
@@ -73,6 +83,11 @@ export default function SymbolSimulators() {
   const [selOven, setSelOven] = useState(ovenList[6] || ovenList[0]);
   const [selPlastic, setSelPlastic] = useState(plasticList[4] || plasticList[0]);
 
+  // --- SIM 4: AC REMOTE CONTROL ---
+  const acList = useMemo(() => SYMBOLS_APPLIANCES.filter((s) => s.glyph.startsWith('ac-')), []);
+  const [selAc, setSelAc] = useState(acList[0]);
+  const [acTemp, setAcTemp] = useState(24);
+
   return (
     <div>
       <div className="ts-sim-tabs" role="tablist" aria-label="Simuladores interactivos">
@@ -102,6 +117,15 @@ export default function SymbolSimulators() {
           onClick={() => setTab('horno-plasticos')}
         >
           3. Horno y Plásticos 1-7
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'aire'}
+          className={`ts-sim-tab ${tab === 'aire' ? 'active' : ''}`}
+          onClick={() => setTab('aire')}
+        >
+          4. Control Aire Acondicionado
         </button>
       </div>
 
@@ -467,6 +491,101 @@ export default function SymbolSimulators() {
                 </div>
               );
             })()}
+          </article>
+        </div>
+      )}
+
+      {/* SIMULATOR 4: AC REMOTE CONTROL */}
+      {tab === 'aire' && (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
+          <div className="ts-spec-card" style={{ maxWidth: 380, width: '100%', margin: '0 auto', background: '#f0f2f5', border: '2px solid #cbd5e1' }}>
+            <div
+              style={{
+                background: '#d8e3d5',
+                border: '2px solid #94a3b8',
+                borderRadius: 10,
+                padding: '16px 18px',
+                fontFamily: 'var(--font-mono)',
+                color: '#1e293b',
+                marginBottom: 16,
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', marginBottom: 8 }}>
+                <span>MODO ACTIVO: {selAc.shortName.toUpperCase()}</span>
+                <span>IEC 60417</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <SymbolGlyph glyph={selAc.glyph} color="negro" size={44} />
+                <strong style={{ fontSize: '2.3rem', letterSpacing: '-0.04em' }}>{acTemp}°C</strong>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'center', gap: 10, marginBottom: 14 }}>
+              <button type="button" className="ts-btn-outline" onClick={() => setAcTemp((t) => Math.max(16, t - 1))}>
+                − Bajar °C
+              </button>
+              <button type="button" className="ts-btn-outline" onClick={() => setAcTemp((t) => Math.min(30, t + 1))}>
+                + Subir °C
+              </button>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+              {acList.map((ac) => (
+                <button
+                  key={ac.slug}
+                  type="button"
+                  onClick={() => setSelAc(ac)}
+                  style={{
+                    padding: '10px 6px',
+                    borderRadius: 8,
+                    border: selAc.slug === ac.slug ? '2px solid var(--accent)' : '1px solid #cbd5e1',
+                    background: selAc.slug === ac.slug ? '#ffffff' : '#e2e8f0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: 4,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <SymbolGlyph glyph={ac.glyph} color={ac.color} size={28} />
+                  <span style={{ fontSize: '0.68rem', fontWeight: 700, textAlign: 'center' }}>{ac.shortName}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <article className="ts-spec-card" style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
+            <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+              <div className="ts-glyph-box">
+                <SymbolGlyph glyph={selAc.glyph} color={selAc.color} size={46} />
+              </div>
+              <div>
+                <span className="ts-mono-badge">{selAc.standard}</span>
+                <h2 style={{ fontSize: '1.3rem', marginTop: 6 }}>{selAc.name}</h2>
+              </div>
+            </div>
+            <p style={{ margin: 0, color: 'var(--ink-muted)' }}>{selAc.meaning}</p>
+            {AC_TIPS[selAc.slug] && (
+              <table className="ts-spec-table">
+                <tbody>
+                  <tr>
+                    <th>Rango recomendado</th>
+                    <td style={{ fontFamily: 'var(--font-mono)' }}>{AC_TIPS[selAc.slug].temp}</td>
+                  </tr>
+                  <tr>
+                    <th>Consumo eléctrico</th>
+                    <td>{AC_TIPS[selAc.slug].energy}</td>
+                  </tr>
+                  <tr>
+                    <th>Cuándo usarlo</th>
+                    <td>{AC_TIPS[selAc.slug].ideal}</td>
+                  </tr>
+                </tbody>
+              </table>
+            )}
+            <a href={`/simbolo/${selAc.slug}/`} className="ts-btn-dark" style={{ justifySelf: 'start' }}>
+              Ver ficha técnica completa →
+            </a>
           </article>
         </div>
       )}

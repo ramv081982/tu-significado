@@ -113,7 +113,7 @@ const featuredSymbols = featuredSlugs.map((s) => SYMBOL_BY_SLUG[s]).filter(Boole
         {SYMBOL_CATEGORIES.map((cat) => {
           const count = getSymbolsByCategory(cat.id).length;
           return (
-            <a href={`/decodificador/?cat=${cat.id}`} class="ts-cat-card">
+            <a href={`/categoria/${cat.id}/`} class="ts-cat-card">
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span class="ts-mono-badge">{cat.standard}</span>
                 <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); font-weight: 700;">
@@ -125,6 +125,22 @@ const featuredSymbols = featuredSlugs.map((s) => SYMBOL_BY_SLUG[s]).filter(Boole
             </a>
           );
         })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Interactive Simulators Callout -->
+  <section class="ts-section" style="padding-top: 8px; padding-bottom: 16px;">
+    <div class="ts-container">
+      <div class="ts-spec-card" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; border-left: 4px solid var(--accent);">
+        <div style="max-width: 62ch;">
+          <span class="ts-mono-badge ts-badge-warn" style="margin-bottom: 8px;">4 Simuladores Interactivos</span>
+          <h2 style="font-size: 1.45rem; margin-bottom: 6px;">Practica y comprueba símbolos en tiempo real</h2>
+          <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">
+            Tablero de auto con Quiz de 10 luces, armador de etiquetas de lavado de ropa, selector de horno y plásticos 1-7, y control remoto de aire acondicionado.
+          </p>
+        </div>
+        <a href="/simuladores/" class="ts-btn-primary">Abrir los 4 Simuladores →</a>
       </div>
     </div>
   </section>

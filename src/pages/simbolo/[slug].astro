@@ -84,10 +84,33 @@ const faqSchema = {
               </span>
             </div>
             <h1 style="font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 10px;">{symbol.name}</h1>
-            <p style="margin: 0; font-size: 1.02rem; color: var(--ink-muted);">{symbol.summary}</p>
+            <p style="margin: 0 0 14px; font-size: 1.02rem; color: var(--ink-muted);">{symbol.summary}</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="ts-copy-summary" class="ts-btn-outline" style="font-size: 0.82rem; padding: 7px 12px;">
+                Copiar resumen para WhatsApp
+              </button>
+              <a href={`/categoria/${cat.id}/`} class="ts-btn-outline" style="font-size: 0.82rem; padding: 7px 12px;">
+                Ver todos en {cat.shortName} →
+              </a>
+            </div>
           </div>
         </div>
       </article>
+
+      <script is:inline define:vars={{ shareText: `${symbol.name} (${symbol.standard}): ${symbol.summary} Qué hacer: ${symbol.immediateAction} | https://tusignificado.online/simbolo/${symbol.slug}/` }}>
+        (function () {
+          var btn = document.getElementById('ts-copy-summary');
+          if (!btn) return;
+          btn.addEventListener('click', function () {
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(shareText).then(function () {
+                btn.textContent = 'Resumen copiado ✓';
+                setTimeout(function () { btn.textContent = 'Copiar resumen para WhatsApp'; }, 2400);
+              });
+            }
+          });
+        })();
+      </script>
 
       <!-- Immediate Action & Avoid Boxes -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px;">
