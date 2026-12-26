@@ -68,6 +68,15 @@ export default function VisualDecoder() {
     }
   }, []);
 
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelected(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selected]);
+
   const filtered = useMemo(() => {
     const q = normalize(query.trim());
     const matched = ALL_SYMBOLS.filter((s) => {
@@ -230,94 +239,104 @@ export default function VisualDecoder() {
 
       {/* Right Results Workspace */}
       <div>
-        {/* Active Inspector Panel */}
+        {/* Active Quick-Decode Modal Overlay */}
         {selected && (
-          <div className="ts-inspector" role="region" aria-label="Detalle rápido del símbolo seleccionado">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 14 }}>
-              <div style={{ display: 'flex', gap: 16, alignItems: 'center', flex: 1, minWidth: 0 }}>
-                <div
-                  className="ts-glyph-box"
-                  style={{
-                    width: 72,
-                    height: 72,
-                    background: CATEGORY_MAP[selected.category].darkSurface ? '#111317' : '#f5f5f2',
-                    borderColor: CATEGORY_MAP[selected.category].darkSurface ? '#2b303b' : '#dcdcd5',
-                  }}
+          <div
+            className="ts-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Detalle rápido del símbolo seleccionado"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSelected(null);
+            }}
+          >
+            <div className="ts-inspector">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 14 }}>
+                <div style={{ display: 'flex', gap: 16, alignItems: 'center', flex: 1, minWidth: 0 }}>
+                  <div
+                    className="ts-glyph-box"
+                    style={{
+                      width: 76,
+                      height: 76,
+                      background: CATEGORY_MAP[selected.category].darkSurface ? '#111317' : '#f5f5f2',
+                      borderColor: CATEGORY_MAP[selected.category].darkSurface ? '#2b303b' : '#dcdcd5',
+                    }}
+                  >
+                    <SymbolGlyph
+                      glyph={selected.glyph}
+                      color={selected.color}
+                      size={50}
+                      darkSurface={CATEGORY_MAP[selected.category].darkSurface}
+                    />
+                  </div>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
+                      <span className="ts-mono-badge">{selected.standard}</span>
+                      <span
+                        className={`ts-mono-badge ${
+                          selected.urgency === 'critico'
+                            ? 'ts-badge-crit'
+                            : selected.urgency === 'precaucion'
+                              ? 'ts-badge-warn'
+                              : 'ts-badge-info'
+                        }`}
+                      >
+                        {URGENCY_LABELS[selected.urgency]}
+                      </span>
+                    </div>
+                    <h2 style={{ fontSize: '1.35rem' }}>{selected.name}</h2>
+                    <p style={{ margin: '4px 0 0', color: 'var(--ink-muted)', fontSize: '0.92rem' }}>
+                      {selected.summary}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="ts-btn-outline"
+                  style={{ flexShrink: 0, whiteSpace: 'nowrap' }}
+                  onClick={() => setSelected(null)}
+                  aria-label="Cerrar vista rápida"
                 >
-                  <SymbolGlyph
-                    glyph={selected.glyph}
-                    color={selected.color}
-                    size={48}
-                    darkSurface={CATEGORY_MAP[selected.category].darkSurface}
-                  />
+                  Cerrar ✕
+                </button>
+              </div>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                  gap: 14,
+                  marginTop: 16,
+                  paddingTop: 16,
+                  borderTop: '1px solid var(--border)',
+                }}
+              >
+                <div>
+                  <strong style={{ fontSize: '0.82rem', fontFamily: 'var(--font-mono)', textTransform: 'uppercase' }}>
+                    Qué hacer ahora
+                  </strong>
+                  <p style={{ margin: '6px 0 0', fontSize: '0.9rem', color: 'var(--ink-muted)' }}>
+                    {selected.immediateAction}
+                  </p>
                 </div>
                 <div>
-                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
-                    <span className="ts-mono-badge">{selected.standard}</span>
-                    <span
-                      className={`ts-mono-badge ${
-                        selected.urgency === 'critico'
-                          ? 'ts-badge-crit'
-                          : selected.urgency === 'precaucion'
-                            ? 'ts-badge-warn'
-                            : 'ts-badge-info'
-                      }`}
-                    >
-                      {URGENCY_LABELS[selected.urgency]}
-                    </span>
-                  </div>
-                  <h2 style={{ fontSize: '1.35rem' }}>{selected.name}</h2>
-                  <p style={{ margin: '4px 0 0', color: 'var(--ink-muted)', fontSize: '0.92rem' }}>
-                    {selected.summary}
+                  <strong style={{ fontSize: '0.82rem', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', color: 'var(--crit-fg)' }}>
+                    Error que debes evitar
+                  </strong>
+                  <p style={{ margin: '6px 0 0', fontSize: '0.9rem', color: 'var(--ink-muted)' }}>
+                    {selected.doNot}
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                className="ts-btn-outline"
-                style={{ flexShrink: 0, whiteSpace: 'nowrap' }}
-                onClick={() => setSelected(null)}
-                aria-label="Cerrar vista rápida"
-              >
-                Cerrar ✕
-              </button>
-            </div>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-                gap: 14,
-                marginTop: 16,
-                paddingTop: 16,
-                borderTop: '1px solid var(--border)',
-              }}
-            >
-              <div>
-                <strong style={{ fontSize: '0.82rem', fontFamily: 'var(--font-mono)', textTransform: 'uppercase' }}>
-                  Qué hacer ahora
-                </strong>
-                <p style={{ margin: '6px 0 0', fontSize: '0.9rem', color: 'var(--ink-muted)' }}>
-                  {selected.immediateAction}
-                </p>
+              <div style={{ marginTop: 18, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+                <a href={`/simbolo/${selected.slug}/`} className="ts-btn-primary">
+                  Abrir ficha técnica completa →
+                </a>
+                <span style={{ fontSize: '0.82rem', color: 'var(--ink-soft)' }}>
+                  Color: {COLOR_LABELS[selected.color]}
+                </span>
               </div>
-              <div>
-                <strong style={{ fontSize: '0.82rem', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', color: 'var(--crit-fg)' }}>
-                  Error que debes evitar
-                </strong>
-                <p style={{ margin: '6px 0 0', fontSize: '0.9rem', color: 'var(--ink-muted)' }}>
-                  {selected.doNot}
-                </p>
-              </div>
-            </div>
-
-            <div style={{ marginTop: 16, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <a href={`/simbolo/${selected.slug}/`} className="ts-btn-primary">
-                Abrir ficha técnica completa →
-              </a>
-              <span style={{ fontSize: '0.82rem', color: 'var(--ink-soft)', alignSelf: 'center' }}>
-                Color: {COLOR_LABELS[selected.color]}
-              </span>
             </div>
           </div>
         )}
