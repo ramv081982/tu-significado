@@ -481,9 +481,88 @@ h1, h2, h3, h4 {
   flex-shrink: 0;
 }
 
+.ts-glyph-box.led-well,
 .dark-tile .ts-glyph-box {
-  background: radial-gradient(circle at center, #222734 0%, #14171f 100%);
-  border-color: #363d4d;
+  background: radial-gradient(circle at center, #202532 0%, #111317 100%);
+  border-color: #2c3240;
+}
+
+/* Simulators Workspace */
+.ts-sim-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.ts-sim-tab {
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.ts-sim-tab:hover { border-color: var(--ink); color: var(--ink); }
+.ts-sim-tab.active {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+.ts-dash-console {
+  background: radial-gradient(ellipse at top, #1d222d 0%, #0d0f14 75%);
+  color: #f3f4f6;
+  border: 1px solid #2b3140;
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: 0 18px 44px rgba(17, 19, 23, 0.22);
+}
+
+.ts-dash-led-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 10px;
+}
+
+.ts-dash-led-btn {
+  background: #171b24;
+  border: 1px solid #2b3140;
+  border-radius: 10px;
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.14s, border-color 0.14s, background 0.14s;
+  color: #9ca3af;
+}
+
+.ts-dash-led-btn:hover {
+  border-color: #6b7280;
+  transform: translateY(-2px);
+}
+
+.ts-dash-led-btn.lit {
+  background: #222836;
+  border-color: #f97316;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.25);
+}
+
+.ts-care-tag {
+  background: #fffdf7;
+  border: 2px dashed #c8c5b8;
+  border-radius: 12px;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
 }
 
 /* Visual Decoder SaaS Workspace */

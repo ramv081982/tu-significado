@@ -29,16 +29,16 @@ import { SYMBOL_CATEGORIES } from '../data/categories';
               </div>
               <div class="ts-symbol-grid">
                 {list.map((sym) => (
-                  <a href={`/simbolo/${sym.slug}/`} class={`ts-symbol-card ${cat.darkSurface ? 'dark-tile' : ''}`}>
+                  <a href={`/simbolo/${sym.slug}/`} class="ts-symbol-card">
                     <div style="display: flex; gap: 12px; align-items: center;">
-                      <div class="ts-glyph-box" style="width: 48px; height: 48px;">
-                        <SymbolGlyph glyph={sym.glyph} color={sym.color} size={30} darkSurface={cat.darkSurface} />
+                      <div class={`ts-glyph-box ${cat.darkSurface ? 'led-well' : ''}`} style="width: 52px; height: 52px;">
+                        <SymbolGlyph glyph={sym.glyph} color={sym.color} size={34} darkSurface={cat.darkSurface} />
                       </div>
                       <div>
                         <strong style="display: block; font-size: 0.92rem; font-family: var(--font-display);">
                           {sym.shortName}
                         </strong>
-                        <span style={`font-family: var(--font-mono); font-size: 0.7rem; color: ${cat.darkSurface ? '#9ca3af' : 'var(--ink-soft)'};`}>
+                        <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-soft);">
                           {sym.standard}
                         </span>
                       </div>

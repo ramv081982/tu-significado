@@ -142,12 +142,12 @@ const featuredSymbols = featuredSlugs.map((s) => SYMBOL_BY_SLUG[s]).filter(Boole
 
       <div class="ts-symbol-grid">
         {featuredSymbols.map((sym) => {
-          const isDark = CATEGORY_MAP[sym.category].darkSurface;
+          const isDarkWell = CATEGORY_MAP[sym.category].darkSurface;
           return (
-            <a href={`/simbolo/${sym.slug}/`} class={`ts-symbol-card ${isDark ? 'dark-tile' : ''}`}>
+            <a href={`/simbolo/${sym.slug}/`} class="ts-symbol-card">
               <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
-                <div class="ts-glyph-box">
-                  <SymbolGlyph glyph={sym.glyph} color={sym.color} size={36} darkSurface={isDark} />
+                <div class={`ts-glyph-box ${isDarkWell ? 'led-well' : ''}`}>
+                  <SymbolGlyph glyph={sym.glyph} color={sym.color} size={44} darkSurface={isDarkWell} />
                 </div>
                 <span
                   class={`ts-mono-badge ${
@@ -165,12 +165,12 @@ const featuredSymbols = featuredSlugs.map((s) => SYMBOL_BY_SLUG[s]).filter(Boole
                 <strong style="display: block; font-size: 0.96rem; font-family: var(--font-display);">
                   {sym.name}
                 </strong>
-                <span style={`display: block; font-size: 0.82rem; margin-top: 4px; color: ${isDark ? '#9ca3af' : 'var(--ink-muted)'};`}>
+                <span class="ts-card-summary" style="color: var(--ink-muted);">
                   {sym.summary}
                 </span>
               </div>
-              <span style={`margin-top: auto; font-family: var(--font-mono); font-size: 0.72rem; color: ${isDark ? '#9ca3af' : 'var(--ink-soft)'};`}>
-                {sym.standard} · Abrir ficha →
+              <span style="margin-top: auto; font-size: 0.74rem; font-weight: 600; color: var(--accent);">
+                {CATEGORY_MAP[sym.category].shortName} · Abrir ficha →
               </span>
             </a>
           );

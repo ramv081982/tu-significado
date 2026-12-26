@@ -373,12 +373,12 @@ export default function VisualDecoder() {
         ) : (
           <div className="ts-symbol-grid">
             {filtered.map((sym) => {
-              const isDark = CATEGORY_MAP[sym.category].darkSurface;
+              const isDarkWell = CATEGORY_MAP[sym.category].darkSurface;
               return (
                 <button
                   key={sym.slug}
                   type="button"
-                  className={`ts-symbol-card ${isDark ? 'dark-tile' : ''}`}
+                  className="ts-symbol-card"
                   onClick={() => setSelected(sym)}
                   style={
                     selected?.slug === sym.slug
@@ -387,8 +387,8 @@ export default function VisualDecoder() {
                   }
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', width: '100%' }}>
-                    <div className="ts-glyph-box">
-                      <SymbolGlyph glyph={sym.glyph} color={sym.color} size={46} darkSurface={isDark} />
+                    <div className={`ts-glyph-box ${isDarkWell ? 'led-well' : ''}`}>
+                      <SymbolGlyph glyph={sym.glyph} color={sym.color} size={46} darkSurface={isDarkWell} />
                     </div>
                     <span
                       className={`ts-mono-badge ${
@@ -406,10 +406,7 @@ export default function VisualDecoder() {
                     <strong style={{ display: 'block', fontSize: '0.98rem', fontFamily: 'var(--font-display)' }}>
                       {sym.shortName}
                     </strong>
-                    <span
-                      className="ts-card-summary"
-                      style={{ color: isDark ? '#9ca3af' : 'var(--ink-muted)' }}
-                    >
+                    <span className="ts-card-summary" style={{ color: 'var(--ink-muted)' }}>
                       {sym.summary}
                     </span>
                   </div>
@@ -423,11 +420,11 @@ export default function VisualDecoder() {
                       width: '100%',
                       fontSize: '0.72rem',
                       fontWeight: 600,
-                      color: isDark ? '#9ca3af' : 'var(--ink-soft)',
+                      color: 'var(--ink-soft)',
                     }}
                   >
                     <span>{CATEGORY_MAP[sym.category].shortName}</span>
-                    <span>Decodificar →</span>
+                    <span style={{ color: 'var(--accent)' }}>Decodificar →</span>
                   </div>
                 </button>
               );
