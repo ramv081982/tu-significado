@@ -57,17 +57,18 @@ export default function SupportWidget() {
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
+                  gap: 12,
                   padding: '10px 12px',
                   borderRadius: '8px',
                   border: t.popular ? '2px solid var(--accent)' : '1px solid var(--border)',
                   background: t.popular ? 'var(--accent-soft)' : 'var(--bg)',
                 }}
               >
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <strong style={{ fontFamily: 'var(--font-mono)', fontSize: '0.92rem' }}>{t.label}</strong>
                   <span style={{ display: 'block', fontSize: '0.78rem', color: 'var(--ink-muted)' }}>{t.desc}</span>
                 </div>
-                <span style={{ fontWeight: 700, fontSize: '0.82rem', color: 'var(--accent)' }}>Elegir →</span>
+                <span style={{ fontWeight: 700, fontSize: '0.82rem', color: 'var(--accent)', whiteSpace: 'nowrap', flexShrink: 0 }}>Elegir →</span>
               </a>
             ))}
           </div>

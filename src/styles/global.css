@@ -657,6 +657,7 @@ h1, h2, h3, h4 {
 
 @media (max-width: 640px) {
   .ts-nav { display: none; }
+  .ts-header .ts-btn-primary { padding: 8px 11px; font-size: 0.78rem; white-space: nowrap; }
   .ts-cat-grid, .ts-footer-grid { grid-template-columns: 1fr; }
   .ts-cluster-grid { grid-template-columns: repeat(2, 1fr); }
 }

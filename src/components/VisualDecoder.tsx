@@ -105,7 +105,7 @@ export default function VisualDecoder() {
             className="ts-input"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Ej: aceitera, 30 grados, PP 5, grill..."
+            placeholder="Ej: aceitera, 30°, PP 5..."
           />
         </div>
 
@@ -211,8 +211,8 @@ export default function VisualDecoder() {
         {/* Active Inspector Panel */}
         {selected && (
           <div className="ts-inspector" role="region" aria-label="Detalle rápido del símbolo seleccionado">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 14, flexWrap: 'wrap' }}>
-              <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 14 }}>
+              <div style={{ display: 'flex', gap: 16, alignItems: 'center', flex: 1, minWidth: 0 }}>
                 <div
                   className="ts-glyph-box"
                   style={{
@@ -253,6 +253,7 @@ export default function VisualDecoder() {
               <button
                 type="button"
                 className="ts-btn-outline"
+                style={{ flexShrink: 0, whiteSpace: 'nowrap' }}
                 onClick={() => setSelected(null)}
                 aria-label="Cerrar vista rápida"
               >
