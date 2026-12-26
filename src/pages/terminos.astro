@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Términos de Uso | TuSignificado"
+  description="Condiciones de uso y aviso técnico informativo de TuSignificado."
+>
+  <section class="ts-section">
+    <div class="ts-container" style="max-width: 820px; display: grid; gap: 18px;">
+      <div>
+        <span class="ts-kicker">Legal · Actualizado {SITE.year}</span>
+        <h1 style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 10px;">Términos de Uso</h1>
+      </div>
+
+      <article class="ts-spec-card" style="display: grid; gap: 14px; color: var(--ink-muted);">
+        <p style="margin: 0;">
+          El contenido de <strong>{SITE.name} ({SITE.domain})</strong> tiene finalidad estrictamente informativa y de
+          referencia técnica basada en normas internacionales públicas (ISO, IEC, GINETEX, SPI).
+        </p>
+        <h2 style="font-size: 1.15rem; color: var(--ink);">1. Variaciones según fabricante</h2>
+        <p style="margin: 0;">
+          Aunque la gran mayoría de fabricantes sigue los estándares ISO e IEC, algunos modelos específicos de vehículos
+          o electrodomésticos pueden incluir variantes propias. Ante una luz roja en el vehículo o una duda crítica de
+          seguridad, consulta siempre el manual oficial del fabricante o acude a un técnico calificado.
+        </p>
+        <h2 style="font-size: 1.15rem; color: var(--ink);">2. Propiedad intelectual</h2>
+        <p style="margin: 0;">
+          El código, el diseño y la redacción de las fichas de {SITE.name} están protegidos por derechos de autor.
+          Queda prohibida la copia masiva automatizada del catálogo.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

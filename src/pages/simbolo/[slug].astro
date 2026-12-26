@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SymbolGlyph from '../../components/SymbolGlyph';
+import { ALL_SYMBOLS, SYMBOL_BY_SLUG } from '../../data/symbols';
+import { CATEGORY_MAP, COLOR_LABELS, SHAPE_LABELS, URGENCY_LABELS } from '../../data/categories';
+import type { OfficialSymbol } from '../../data/types';
+
+export function getStaticPaths() {
+  return ALL_SYMBOLS.map((symbol) => ({
+    params: { slug: symbol.slug },
+    props: { symbol },
+  }));
+}
+
+interface Props {
+  symbol: OfficialSymbol;
+}
+
+const { symbol } = Astro.props;
+const cat = CATEGORY_MAP[symbol.category];
+const related = symbol.relatedSlugs
+  .map((s) => SYMBOL_BY_SLUG[s])
+  .filter((item): item is OfficialSymbol => Boolean(item));
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: `¿Qué significa el símbolo ${symbol.name}?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${symbol.summary} ${symbol.meaning}`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `¿Qué debo hacer cuando aparece ${symbol.shortName}?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: symbol.immediateAction,
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${symbol.name}: Qué significa y qué hacer | TuSignificado`}
+  description={`${symbol.summary} Norma ${symbol.standard}. Consulta causas comunes, nivel de urgencia y pasos recomendados.`}
+  schemaJson={faqSchema}
+>
+  <section class="ts-section" style="padding-top: 28px;">
+    <div class="ts-container" style="max-width: 960px;">
+      <nav aria-label="Ruta de navegación" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 18px;">
+        <a href="/">Inicio</a> / <a href={`/decodificador/?cat=${cat.id}`}>{cat.shortName}</a> / <span>{symbol.shortName}</span>
+      </nav>
+
+      <!-- Top Spec Header -->
+      <article class="ts-spec-card" style="margin-bottom: 20px;">
+        <div style="display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap;">
+          <div
+            class="ts-glyph-box"
+            style={`width: 104px; height: 104px; background: ${cat.darkSurface ? '#111317' : '#f5f5f2'}; border-color: ${cat.darkSurface ? '#2b303b' : '#dcdcd5'};`}
+          >
+            <SymbolGlyph glyph={symbol.glyph} color={symbol.color} size={68} darkSurface={cat.darkSurface} />
+          </div>
+
+          <div style="flex: 1; min-width: 240px;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+              <span class="ts-mono-badge">{symbol.standard}</span>
+              <span class="ts-mono-badge">{cat.name}</span>
+              <span
+                class={`ts-mono-badge ${
+                  symbol.urgency === 'critico'
+                    ? 'ts-badge-crit'
+                    : symbol.urgency === 'precaucion'
+                      ? 'ts-badge-warn'
+                      : 'ts-badge-info'
+                }`}
+              >
+                {URGENCY_LABELS[symbol.urgency]}
+              </span>
+            </div>
+            <h1 style="font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 10px;">{symbol.name}</h1>
+            <p style="margin: 0; font-size: 1.02rem; color: var(--ink-muted);">{symbol.summary}</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Immediate Action & Avoid Boxes -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px;">
+        <article class="ts-spec-card" style="border-left: 4px solid var(--ok-fg);">
+          <span class="ts-mono-badge ts-badge-ok" style="margin-bottom: 8px;">Acción recomendada</span>
+          <h2 style="font-size: 1.15rem; margin-bottom: 8px;">Qué debes hacer</h2>
+          <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">{symbol.immediateAction}</p>
+        </article>
+
+        <article class="ts-spec-card" style="border-left: 4px solid var(--crit-fg);">
+          <span class="ts-mono-badge ts-badge-crit" style="margin-bottom: 8px;">Precaución clave</span>
+          <h2 style="font-size: 1.15rem; margin-bottom: 8px;">Qué NO hacer</h2>
+          <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">{symbol.doNot}</p>
+        </article>
+      </div>
+
+      <!-- Detailed Explanation & Causes -->
+      <article class="ts-spec-card" style="margin-bottom: 20px;">
+        <h2 style="font-size: 1.25rem; margin-bottom: 10px;">Significado técnico detallado</h2>
+        <p style="margin: 0 0 18px; color: var(--ink-muted);">{symbol.meaning}</p>
+
+        <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Causas o usos más frecuentes</h3>
+        <ul style="margin: 0 0 22px; padding-left: 20px; color: var(--ink-muted); display: grid; gap: 6px;">
+          {symbol.commonCauses.map((cause) => (
+            <li>{cause}</li>
+          ))}
+        </ul>
+
+        <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Ficha de especificación</h3>
+        <table class="ts-spec-table">
+          <tbody>
+            <tr>
+              <th>Estándar / Norma</th>
+              <td style="font-family: var(--font-mono);">{symbol.standard}</td>
+            </tr>
+            <tr>
+              <th>Categoría</th>
+              <td>{cat.name}</td>
+            </tr>
+            <tr>
+              <th>Color visual</th>
+              <td>{COLOR_LABELS[symbol.color]}</td>
+            </tr>
+            <tr>
+              <th>Forma geométrica</th>
+              <td>{SHAPE_LABELS[symbol.shape]}</td>
+            </tr>
+            <tr>
+              <th>También buscado como</th>
+              <td>{symbol.aliases.join(', ')}</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      {related.length > 0 && (
+        <section style="margin-top: 28px;">
+          <h2 style="font-size: 1.2rem; margin-bottom: 14px;">Símbolos relacionados</h2>
+          <div class="ts-symbol-grid">
+            {related.map((rel) => {
+              const relDark = CATEGORY_MAP[rel.category].darkSurface;
+              return (
+                <a href={`/simbolo/${rel.slug}/`} class={`ts-symbol-card ${relDark ? 'dark-tile' : ''}`}>
+                  <div style="display: flex; gap: 12px; align-items: center;">
+                    <div class="ts-glyph-box" style="width: 48px; height: 48px;">
+                      <SymbolGlyph glyph={rel.glyph} color={rel.color} size={30} darkSurface={relDark} />
+                    </div>
+                    <div>
+                      <strong style="display: block; font-size: 0.92rem;">{rel.shortName}</strong>
+                      <span style={`font-size: 0.76rem; color: ${relDark ? '#9ca3af' : 'var(--ink-muted)'};`}>
+                        {rel.standard}
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </div>
+  </section>
+</BaseLayout>

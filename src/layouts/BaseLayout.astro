@@ -1,0 +1,142 @@
+---
+import { SITE } from '../config/site';
+import ConsentBanner from '../components/ConsentBanner';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  schemaJson?: Record<string, unknown>;
+}
+
+const { title, description, canonicalPath = Astro.url.pathname, schemaJson } = Astro.props;
+const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const path = Astro.url.pathname;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: 'es',
+  description: SITE.tagline,
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="google-adsense-account" content={SITE.adsenseId} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    {schemaJson && <script type="application/ld+json" set:html={JSON.stringify(schemaJson)} />}
+  </head>
+  <body>
+    <header class="ts-header">
+      <div class="ts-header-inner">
+        <a href="/" class="ts-brand" aria-label="TuSignificado Inicio">
+          <span class="ts-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="30" height="30" fill="none">
+              <rect width="64" height="64" rx="14" fill="#141413" />
+              <path d="M16 24V16H24M40 16H48V24M48 40V48H40M24 48H16V40" stroke="#F5F5F2" stroke-width="4" stroke-linecap="square" />
+              <rect x="25" y="25" width="14" height="14" rx="3" fill="#E04F16" />
+            </svg>
+          </span>
+          <span>TuSignificado</span>
+          <span class="ts-brand-tag">ISO</span>
+        </a>
+
+        <nav class="ts-nav" aria-label="Navegación principal">
+          <a href="/decodificador/" class={path.startsWith('/decodificador') ? 'active' : ''}>Decodificador</a>
+          <a href="/simbolos/" class={path.startsWith('/simbolos') ? 'active' : ''}>Catálogo</a>
+          <a href="/urgencias-tablero/" class={path.startsWith('/urgencias-tablero') ? 'active' : ''}>Luces Rojas</a>
+          <a href="/metodologia/" class={path.startsWith('/metodologia') ? 'active' : ''}>Normas ISO</a>
+          <a href="/apoyar/" class={path.startsWith('/apoyar') ? 'active' : ''}>Apoyar</a>
+        </nav>
+
+        <a href="/decodificador/" class="ts-btn-primary">
+          Identificar Símbolo →
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="ts-footer">
+      <div class="ts-container">
+        <div class="ts-footer-grid">
+          <div>
+            <div class="ts-brand" style="color: #ffffff; margin-bottom: 10px;">
+              <span>TuSignificado</span>
+              <span class="ts-brand-tag" style="background: #232320; border-color: #363631; color: #d6d6cf;">{SITE.domain}</span>
+            </div>
+            <p style="margin: 0; font-size: 0.86rem; color: #b5b5ad; max-width: 34ch;">
+              {SITE.tagline}
+            </p>
+          </div>
+          <div>
+            <h4>Categorías</h4>
+            <ul>
+              <li><a href="/decodificador/?cat=tablero-auto">Tablero del Auto (ISO 2575)</a></li>
+              <li><a href="/decodificador/?cat=etiquetas-ropa">Etiquetas de Ropa (ISO 3758)</a></li>
+              <li><a href="/decodificador/?cat=electrodomesticos">Horno y Aire (IEC 60417)</a></li>
+              <li><a href="/decodificador/?cat=plasticos-reciclaje">Plásticos 1-7 y Envases</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Guías Rápidas</h4>
+            <ul>
+              <li><a href="/urgencias-tablero/">Luces rojas del tablero</a></li>
+              <li><a href="/decodificador/?cat=empaques-cosmeticos">Cosméticos PAO y Envíos</a></li>
+              <li><a href="/decodificador/?cat=seguridad-iso">Señales de Seguridad ISO 7010</a></li>
+              <li><a href="/metodologia/">Fuentes y Estándares</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Proyecto</h4>
+            <ul>
+              <li><a href="/apoyar/">Apoyar el proyecto</a></li>
+              <li><a href="/acerca/">Acerca de TuSignificado</a></li>
+              <li><a href="/contacto/">Contacto y correcciones</a></li>
+              <li><a href="/privacidad/">Privacidad</a> · <a href="/terminos/">Términos</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ts-footer-bottom">
+          <span>© {SITE.year} {SITE.name}. Referencia técnica informativa basada en estándares ISO, IEC, GINETEX y SPI.</span>
+          <span>Consulta siempre el manual de tu vehículo o fabricante para modelos específicos.</span>
+        </div>
+      </div>
+    </footer>
+
+    <ConsentBanner client:idle />
+  </body>
+</html>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VisualDecoder from '../components/VisualDecoder';
+import { ALL_SYMBOLS } from '../data/symbols';
+---
+
+<BaseLayout
+  title="Decodificador Visual de Símbolos ISO | TuSignificado"
+  description="Identifica símbolos del tablero del auto, etiquetas de lavado, hornos, aire acondicionado, plásticos 1-7 y señales ISO filtrando por color, forma y categoría."
+>
+  <section style="padding: 28px 0 48px;">
+    <div class="ts-container">
+      <div style="margin-bottom: 22px;">
+        <span class="ts-kicker">Herramienta interactiva · {ALL_SYMBOLS.length} símbolos</span>
+        <h1 style="font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 8px;">Decodificador Visual de Símbolos</h1>
+        <p style="margin: 0; color: var(--ink-muted); max-width: 68ch;">
+          Selecciona la categoría, el color o la forma que ves en tu vehículo, prenda, electrodoméstico o envase y haz
+          clic en el ícono para ver su significado oficial y qué hacer.
+        </p>
+      </div>
+
+      <VisualDecoder client:load />
+    </div>
+  </section>
+</BaseLayout>

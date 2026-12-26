@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SymbolGlyph from '../components/SymbolGlyph';
+import { getCriticalAutoSymbols } from '../data/symbols';
+
+const criticalLights = getCriticalAutoSymbols();
+---
+
+<BaseLayout
+  title="Luces Rojas del Tablero del Auto: Cuándo Detenerte Ya | TuSignificado"
+  description="Guía rápida de los testigos rojos críticos del tablero automotriz (ISO 2575). Descubre cuáles obligan a apagar el motor de inmediato para evitar averías graves."
+>
+  <section class="ts-section">
+    <div class="ts-container">
+      <span class="ts-kicker" style="background: var(--crit-bg); color: var(--crit-fg); border-color: var(--crit-bd);">
+        Alerta roja · ISO 2575
+      </span>
+      <h1 style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 10px;">
+        Luces Rojas del Tablero: Detén el Vehículo de Inmediato
+      </h1>
+      <p style="color: var(--ink-muted); max-width: 68ch; margin: 0 0 26px;">
+        En el código universal de colores automotrices, una luz roja encendida con el motor en marcha señala un riesgo
+        de seguridad activa o una falla mecánica capaz de destruir el motor en pocos minutos.
+      </p>
+
+      <div class="ts-symbol-grid">
+        {criticalLights.map((sym) => (
+          <a href={`/simbolo/${sym.slug}/`} class="ts-symbol-card dark-tile">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+              <div class="ts-glyph-box">
+                <SymbolGlyph glyph={sym.glyph} color={sym.color} size={36} darkSurface={true} />
+              </div>
+              <span class="ts-mono-badge ts-badge-crit">Detener ya</span>
+            </div>
+            <strong style="font-size: 0.98rem; font-family: var(--font-display);">{sym.name}</strong>
+            <p style="margin: 0; font-size: 0.82rem; color: #d1d5db;">{sym.immediateAction}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SymbolGlyph from '../components/SymbolGlyph';
+import { ALL_SYMBOLS, SYMBOL_BY_SLUG, getSymbolsByCategory } from '../data/symbols';
+import { CATEGORY_MAP, SYMBOL_CATEGORIES, URGENCY_LABELS } from '../data/categories';
+
+const clusterSlugs = [
+  'testigo-presion-aceite',
+  'testigo-temperatura-motor',
+  'testigo-bateria-alternador',
+  'testigo-sistema-frenos',
+  'testigo-check-engine',
+  'testigo-presion-neumaticos-tpms',
+  'testigo-frenos-abs',
+  'testigo-luces-altas-carretera',
+];
+const clusterSymbols = clusterSlugs.map((s) => SYMBOL_BY_SLUG[s]).filter(Boolean);
+
+const featuredSlugs = [
+  'testigo-check-engine',
+  'lavado-ciclo-delicado',
+  'horno-aire-caliente-conveccion',
+  'plastico-5-pp-polipropileno',
+  'cosmetico-pao-tarro-abierto',
+  'iso-riesgo-electrico-alta-tension',
+  'no-usar-secadora',
+  'aire-modo-seco-deshumidificador',
+];
+const featuredSymbols = featuredSlugs.map((s) => SYMBOL_BY_SLUG[s]).filter(Boolean);
+---
+
+<BaseLayout
+  title="TuSignificado | Decodificador Visual de Símbolos ISO, Tablero de Auto y Etiquetas"
+  description="Identifica en segundos el significado de luces del tablero del auto (ISO 2575), etiquetas de lavado de ropa (ISO 3758), hornos, plásticos 1-7 y señales de seguridad."
+>
+  <section class="ts-hero">
+    <div class="ts-container">
+      <div class="ts-hero-grid">
+        <div>
+          <span class="ts-kicker">ISO 2575 · ISO 3758 · IEC 60417 · SPI 1-7</span>
+          <h1>Decodifica cualquier símbolo técnico en segundos.</h1>
+          <p class="ts-hero-lead">
+            ¿Se encendió una luz en el tablero del auto, ves un ícono raro en una etiqueta de ropa, horno o envase de
+            plástico? Filtra por color y forma visual para saber qué significa y qué hacer ahora mismo.
+          </p>
+
+          <form action="/decodificador/" method="get" style="display: flex; gap: 10px; max-width: 520px; flex-wrap: wrap;">
+            <label for="home-q" class="sr-only" style="position: absolute; width: 1px; height: 1px; overflow: hidden;">
+              Buscar símbolo
+            </label>
+            <input
+              id="home-q"
+              name="q"
+              type="search"
+              class="ts-input"
+              style="flex: 1; min-width: 220px;"
+              placeholder="Ej: aceitera roja, 30 grados, PP 5, grill..."
+            />
+            <button type="submit" class="ts-btn-primary">Buscar símbolo →</button>
+          </form>
+
+          <div class="ts-hero-stats">
+            <div class="ts-stat">
+              <strong>{ALL_SYMBOLS.length}</strong>
+              <span>Símbolos verificados</span>
+            </div>
+            <div class="ts-stat">
+              <strong>6</strong>
+              <span>Normas internacionales</span>
+            </div>
+            <div class="ts-stat">
+              <strong>100%</strong>
+              <span>Gratis y sin registro</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signature Matte-Obsidian Instrument Cluster Preview -->
+        <div class="ts-cluster-panel">
+          <div class="ts-cluster-head">
+            <span>Simulador visual · Tablero ISO 2575</span>
+            <a href="/decodificador/?cat=tablero-auto" style="color: #f97316; font-weight: 700;">Ver los 32 →</a>
+          </div>
+          <div class="ts-cluster-grid">
+            {clusterSymbols.map((sym) => (
+              <a href={`/simbolo/${sym.slug}/`} class="ts-cluster-tile">
+                <SymbolGlyph glyph={sym.glyph} color={sym.color} size={34} darkSurface={true} />
+                <span>{sym.shortName}</span>
+              </a>
+            ))}
+          </div>
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cluster-border); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.78rem; color: #9ca3af;">
+            <span>Rojo = Detener · Ámbar = Revisar · Verde/Azul = Activo</span>
+            <a href="/urgencias-tablero/" style="color: #fca5a5; font-weight: 600;">Guía luces rojas →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Official Standards Categories -->
+  <section class="ts-section">
+    <div class="ts-container">
+      <div class="ts-section-head">
+        <div>
+          <h2>Explora por categoría oficial</h2>
+          <p class="ts-section-sub">Seis sistemas técnicos normalizados en una sola herramienta visual.</p>
+        </div>
+        <a href="/decodificador/" class="ts-btn-outline">Abrir decodificador completo →</a>
+      </div>
+
+      <div class="ts-cat-grid">
+        {SYMBOL_CATEGORIES.map((cat) => {
+          const count = getSymbolsByCategory(cat.id).length;
+          return (
+            <a href={`/decodificador/?cat=${cat.id}`} class="ts-cat-card">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="ts-mono-badge">{cat.standard}</span>
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); font-weight: 700;">
+                  {count} símbolos
+                </span>
+              </div>
+              <h3 style="font-size: 1.15rem; margin-top: 4px;">{cat.name}</h3>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--ink-muted);">{cat.description}</p>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Most Searched Symbols -->
+  <section class="ts-section" style="padding-top: 12px;">
+    <div class="ts-container">
+      <div class="ts-section-head">
+        <div>
+          <h2>Los símbolos más consultados hoy</h2>
+          <p class="ts-section-sub">Acceso directo a las fichas técnicas con nivel de urgencia y acción recomendada.</p>
+        </div>
+        <a href="/simbolos/" class="ts-btn-outline">Ver catálogo A-Z →</a>
+      </div>
+
+      <div class="ts-symbol-grid">
+        {featuredSymbols.map((sym) => {
+          const isDark = CATEGORY_MAP[sym.category].darkSurface;
+          return (
+            <a href={`/simbolo/${sym.slug}/`} class={`ts-symbol-card ${isDark ? 'dark-tile' : ''}`}>
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+                <div class="ts-glyph-box">
+                  <SymbolGlyph glyph={sym.glyph} color={sym.color} size={36} darkSurface={isDark} />
+                </div>
+                <span
+                  class={`ts-mono-badge ${
+                    sym.urgency === 'critico'
+                      ? 'ts-badge-crit'
+                      : sym.urgency === 'precaucion'
+                        ? 'ts-badge-warn'
+                        : 'ts-badge-info'
+                  }`}
+                >
+                  {URGENCY_LABELS[sym.urgency]}
+                </span>
+              </div>
+              <div>
+                <strong style="display: block; font-size: 0.96rem; font-family: var(--font-display);">
+                  {sym.name}
+                </strong>
+                <span style={`display: block; font-size: 0.82rem; margin-top: 4px; color: ${isDark ? '#9ca3af' : 'var(--ink-muted)'};`}>
+                  {sym.summary}
+                </span>
+              </div>
+              <span style={`margin-top: auto; font-family: var(--font-mono); font-size: 0.72rem; color: ${isDark ? '#9ca3af' : 'var(--ink-soft)'};`}>
+                {sym.standard} · Abrir ficha →
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

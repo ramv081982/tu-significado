@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Política de Privacidad | TuSignificado"
+  description="Cómo tratamos los datos, cookies de publicidad de Google AdSense y el almacenamiento local en TuSignificado."
+>
+  <section class="ts-section">
+    <div class="ts-container" style="max-width: 820px; display: grid; gap: 18px;">
+      <div>
+        <span class="ts-kicker">Legal · Actualizado {SITE.year}</span>
+        <h1 style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 10px;">Política de Privacidad</h1>
+      </div>
+
+      <article class="ts-spec-card" style="display: grid; gap: 14px; color: var(--ink-muted);">
+        <p style="margin: 0;">
+          En <strong>{SITE.name} ({SITE.domain})</strong> respetamos tu privacidad. No exigimos crear cuentas ni
+          recopilamos datos personales identificables para utilizar el decodificador visual ni consultar las fichas.
+        </p>
+        <h2 style="font-size: 1.15rem; color: var(--ink);">1. Publicidad y cookies (Google AdSense)</h2>
+        <p style="margin: 0;">
+          Utilizamos Google AdSense para financiar el mantenimiento gratuito del sitio. Google y sus socios pueden usar
+          cookies para mostrar anuncios basados en visitas anteriores. Puedes gestionar tus preferencias en cualquier
+          momento desde la configuración de anuncios de Google o elegir "Solo esenciales" en nuestro aviso de
+          privacidad.
+        </p>
+        <h2 style="font-size: 1.15rem; color: var(--ink);">2. Almacenamiento local</h2>
+        <p style="margin: 0;">
+          Guardamos exclusivamente tu preferencia de consentimiento en el navegador (`localStorage`). Esta información
+          nunca se vende ni se transfiere a terceros.
+        </p>
+        <h2 style="font-size: 1.15rem; color: var(--ink);">3. Contacto</h2>
+        <p style="margin: 0;">
+          Para consultas sobre privacidad, escríbenos a <a href={`mailto:${SITE.contactEmail}`} style="color: var(--accent);">{SITE.contactEmail}</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

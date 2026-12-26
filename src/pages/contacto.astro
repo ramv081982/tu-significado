@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Contacto y Sugerencias de Símbolos | TuSignificado"
+  description="Reporta un símbolo que falte en el catálogo o envía una corrección técnica al equipo de TuSignificado."
+>
+  <section class="ts-section">
+    <div class="ts-container" style="max-width: 820px; display: grid; gap: 18px;">
+      <div>
+        <span class="ts-kicker">Contacto · {SITE.domain}</span>
+        <h1 style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 10px;">Contacto y Correcciones</h1>
+        <p style="color: var(--ink-muted); margin: 0;">
+          ¿Encontraste un símbolo en tu auto, lavadora o empaque que todavía no está en el decodificador? Escríbenos a{' '}
+          <a href={`mailto:${SITE.contactEmail}`} style="color: var(--accent); font-weight: 700;">{SITE.contactEmail}</a>.
+        </p>
+      </div>
+
+      <article class="ts-spec-card">
+        <form id="ts-contact-form" style="display: grid; gap: 12px;">
+          <label style="display: grid; gap: 4px; font-size: 0.86rem; font-weight: 600;">
+            Categoría del símbolo
+            <select id="ts-c-topic" class="ts-input">
+              <option value="Sugerir nuevo símbolo">Sugerir un símbolo nuevo</option>
+              <option value="Corrección técnica">Reportar corrección en una ficha</option>
+              <option value="Consulta editorial o privacidad">Consulta editorial o privacidad</option>
+            </select>
+          </label>
+          <label style="display: grid; gap: 4px; font-size: 0.86rem; font-weight: 600;">
+            Descripción
+            <textarea
+              id="ts-c-body"
+              rows="4"
+              required
+              class="ts-input"
+              placeholder="Describe el símbolo (color, forma, dónde aparece) o la corrección..."
+            ></textarea>
+          </label>
+          <button type="submit" class="ts-btn-primary" style="justify-self: start;">
+            Abrir correo para enviar →
+          </button>
+        </form>
+      </article>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ email: SITE.contactEmail }}>
+    (function () {
+      var f = document.getElementById('ts-contact-form');
+      if (!f) return;
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var t = document.getElementById('ts-c-topic').value || 'Contacto TuSignificado';
+        var b = document.getElementById('ts-c-body').value || '';
+        window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('[TuSignificado] ' + t) + '&body=' + encodeURIComponent(b);
+      });
+    })();
+  </script>
+</BaseLayout>

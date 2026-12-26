@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SymbolGlyph from '../components/SymbolGlyph';
+import { ALL_SYMBOLS, getSymbolsByCategory } from '../data/symbols';
+import { SYMBOL_CATEGORIES } from '../data/categories';
+---
+
+<BaseLayout
+  title="Catálogo Completo de 122 Símbolos Oficiales ISO | TuSignificado"
+  description="Índice completo de los 122 símbolos de tablero automotriz, lavado textil, hornos, aire acondicionado, plásticos 1-7, cosméticos y seguridad industrial."
+>
+  <section class="ts-section">
+    <div class="ts-container">
+      <span class="ts-kicker">Índice completo · {ALL_SYMBOLS.length} fichas técnicas</span>
+      <h1 style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 10px;">Catálogo de Símbolos Oficiales</h1>
+      <p style="color: var(--ink-muted); max-width: 66ch; margin: 0 0 28px;">
+        Todas las fichas técnicas organizadas por estándar internacional. Si prefieres filtrar por color o forma
+        geométrica, usa el <a href="/decodificador/" style="color: var(--accent); font-weight: 600;">Decodificador Visual</a>.
+      </p>
+
+      <div style="display: grid; gap: 36px;">
+        {SYMBOL_CATEGORIES.map((cat) => {
+          const list = getSymbolsByCategory(cat.id);
+          return (
+            <section id={cat.id}>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); margin-bottom: 16px;">
+                <h2 style="font-size: 1.35rem;">{cat.name}</h2>
+                <span class="ts-mono-badge">{cat.standard} · {list.length} símbolos</span>
+              </div>
+              <div class="ts-symbol-grid">
+                {list.map((sym) => (
+                  <a href={`/simbolo/${sym.slug}/`} class={`ts-symbol-card ${cat.darkSurface ? 'dark-tile' : ''}`}>
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                      <div class="ts-glyph-box" style="width: 48px; height: 48px;">
+                        <SymbolGlyph glyph={sym.glyph} color={sym.color} size={30} darkSurface={cat.darkSurface} />
+                      </div>
+                      <div>
+                        <strong style="display: block; font-size: 0.92rem; font-family: var(--font-display);">
+                          {sym.shortName}
+                        </strong>
+                        <span style={`font-family: var(--font-mono); font-size: 0.7rem; color: ${cat.darkSurface ? '#9ca3af' : 'var(--ink-soft)'};`}>
+                          {sym.standard}
+                        </span>
+                      </div>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

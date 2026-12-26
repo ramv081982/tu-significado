@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ALL_SYMBOLS } from '../data/symbols';
+---
+
+<BaseLayout
+  title="Metodología y Normas ISO Oficiales | TuSignificado"
+  description="Estándares internacionales ISO, IEC, GINETEX y SPI utilizados para documentar los 122 símbolos técnicos de TuSignificado."
+>
+  <section class="ts-section">
+    <div class="ts-container" style="max-width: 860px; display: grid; gap: 18px;">
+      <div>
+        <span class="ts-kicker">Fuentes técnicas verificadas</span>
+        <h1 style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 10px;">Metodología y Normas Oficiales</h1>
+        <p style="color: var(--ink-muted); margin: 0;">
+          Cada una de las {ALL_SYMBOLS.length} fichas de TuSignificado se documenta a partir de normas técnicas públicas
+          reconocidas internacionalmente, sin definiciones inventadas.
+        </p>
+      </div>
+
+      <article class="ts-spec-card">
+        <table class="ts-spec-table">
+          <tbody>
+            <tr>
+              <th>ISO 2575</th>
+              <td>Símbolos para mandos, indicadores y testigos luminosos en vehículos de carretera (automóviles y transporte).</td>
+            </tr>
+            <tr>
+              <th>ISO 3758 / GINETEX</th>
+              <td>Código internacional de etiquetado para la conservación de textiles (lavado, blanqueo, secado, planchado y limpieza profesional).</td>
+            </tr>
+            <tr>
+              <th>IEC 60417</th>
+              <td>Símbolos gráficos normalizados para uso en equipos eléctricos y electrodomésticos (hornos, lavadoras, climatización).</td>
+            </tr>
+            <tr>
+              <th>RIC / SPI · ISO 1043</th>
+              <td>Código de identificación de resinas plásticas del 1 al 7 y simbología de contacto alimentario y reciclaje.</td>
+            </tr>
+            <tr>
+              <th>ISO 780 · UE 1223/2009</th>
+              <td>Símbolos gráficos de manipulación de empaques de envío y plazo tras apertura (PAO) en cosméticos.</td>
+            </tr>
+            <tr>
+              <th>ISO 7010 · SGA/GHS</th>
+              <td>Señales de seguridad normalizadas de advertencia, prohibición, obligación, lucha contra incendios y evacuación.</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

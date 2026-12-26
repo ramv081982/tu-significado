@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportWidget from '../components/SupportWidget';
+---
+
+<BaseLayout
+  title="Apoyar a TuSignificado | Mantén el Decodificador ISO 100% Libre"
+  description="Apoya el mantenimiento de TuSignificado para conservar gratis y sin registros el decodificador visual de símbolos ISO."
+>
+  <section class="ts-section">
+    <div class="ts-container" style="max-width: 880px;">
+      <span class="ts-kicker">Proyecto independiente · Acceso abierto</span>
+      <h1 style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 10px;">
+        Ayúdanos a mantener este decodificador gratis para todos
+      </h1>
+      <p style="color: var(--ink-muted); max-width: 64ch; margin: 0 0 24px;">
+        No cobramos suscripciones ni bloqueamos fichas con registros obligatorios. Cada aporte cubre el servidor, el
+        dominio y el tiempo de documentación de nuevas normas técnicas.
+      </p>
+
+      <SupportWidget client:load />
+    </div>
+  </section>
+</BaseLayout>
