@@ -18,6 +18,27 @@ const COLOR_HEX: Record<SymbolColor, string> = {
   negro: '#141413',
 };
 
+const COLOR_SHORT: Record<SymbolColor, string> = {
+  rojo: 'Rojo',
+  ambar: 'Ámbar',
+  verde: 'Verde',
+  azul: 'Azul',
+  negro: 'Negro',
+};
+
+function interleaveByCategory(items: OfficialSymbol[]): OfficialSymbol[] {
+  const buckets = SYMBOL_CATEGORIES.map((c) => items.filter((s) => s.category === c.id));
+  const out: OfficialSymbol[] = [];
+  let maxLen = 0;
+  for (const b of buckets) if (b.length > maxLen) maxLen = b.length;
+  for (let i = 0; i < maxLen; i++) {
+    for (const b of buckets) {
+      if (b[i]) out.push(b[i]);
+    }
+  }
+  return out;
+}
+
 function normalize(str: string): string {
   return str
     .toLowerCase()
@@ -49,7 +70,7 @@ export default function VisualDecoder() {
 
   const filtered = useMemo(() => {
     const q = normalize(query.trim());
-    return ALL_SYMBOLS.filter((s) => {
+    const matched = ALL_SYMBOLS.filter((s) => {
       if (category !== 'all' && s.category !== category) return false;
       if (color !== 'all' && s.color !== color) return false;
       if (shape !== 'all' && s.shape !== shape) return false;
@@ -60,6 +81,7 @@ export default function VisualDecoder() {
       );
       return haystack.includes(q);
     });
+    return category === 'all' && !q ? interleaveByCategory(matched) : matched;
   }, [query, category, color, shape, urgency]);
 
   const resetAll = () => {
@@ -153,7 +175,7 @@ export default function VisualDecoder() {
                 onClick={() => setColor(c)}
               >
                 <span className="ts-color-dot" style={{ background: COLOR_HEX[c] }} />
-                {c.charAt(0).toUpperCase() + c.slice(1)}
+                {COLOR_SHORT[c]}
               </button>
             ))}
           </div>
@@ -347,7 +369,7 @@ export default function VisualDecoder() {
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', width: '100%' }}>
                     <div className="ts-glyph-box">
-                      <SymbolGlyph glyph={sym.glyph} color={sym.color} size={36} darkSurface={isDark} />
+                      <SymbolGlyph glyph={sym.glyph} color={sym.color} size={46} darkSurface={isDark} />
                     </div>
                     <span
                       className={`ts-mono-badge ${
@@ -362,17 +384,12 @@ export default function VisualDecoder() {
                     </span>
                   </div>
                   <div>
-                    <strong style={{ display: 'block', fontSize: '0.95rem', fontFamily: 'var(--font-display)' }}>
+                    <strong style={{ display: 'block', fontSize: '0.98rem', fontFamily: 'var(--font-display)' }}>
                       {sym.shortName}
                     </strong>
                     <span
-                      style={{
-                        display: 'block',
-                        fontSize: '0.78rem',
-                        color: isDark ? '#9ca3af' : 'var(--ink-muted)',
-                        marginTop: 4,
-                        lineHeight: 1.4,
-                      }}
+                      className="ts-card-summary"
+                      style={{ color: isDark ? '#9ca3af' : 'var(--ink-muted)' }}
                     >
                       {sym.summary}
                     </span>
@@ -380,18 +397,18 @@ export default function VisualDecoder() {
                   <div
                     style={{
                       marginTop: 'auto',
-                      paddingTop: 8,
+                      paddingTop: 6,
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
                       width: '100%',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.7rem',
+                      fontSize: '0.72rem',
+                      fontWeight: 600,
                       color: isDark ? '#9ca3af' : 'var(--ink-soft)',
                     }}
                   >
-                    <span>{sym.standard}</span>
-                    <span>Ver →</span>
+                    <span>{CATEGORY_MAP[sym.category].shortName}</span>
+                    <span>Decodificar →</span>
                   </div>
                 </button>
               );

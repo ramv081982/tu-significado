@@ -80,10 +80,23 @@ const orgSchema = {
           <a href="/apoyar/" class={path.startsWith('/apoyar') ? 'active' : ''}>Apoyar</a>
         </nav>
 
-        <a href="/decodificador/" class="ts-btn-primary">
-          Identificar Símbolo →
-        </a>
+        {path.startsWith('/decodificador') ? (
+          <a href="/urgencias-tablero/" class="ts-btn-dark">
+            Luces Rojas →
+          </a>
+        ) : (
+          <a href="/decodificador/" class="ts-btn-primary">
+            Identificar Símbolo →
+          </a>
+        )}
       </div>
+      <nav class="ts-mobile-strip" aria-label="Navegación móvil">
+        <a href="/decodificador/" class={path.startsWith('/decodificador') ? 'active' : ''}>Decodificador</a>
+        <a href="/urgencias-tablero/" class={path.startsWith('/urgencias-tablero') ? 'active' : ''}>Luces Rojas</a>
+        <a href="/simbolos/" class={path.startsWith('/simbolos') ? 'active' : ''}>Catálogo</a>
+        <a href="/metodologia/" class={path.startsWith('/metodologia') ? 'active' : ''}>Normas ISO</a>
+        <a href="/apoyar/" class={path.startsWith('/apoyar') ? 'active' : ''}>Apoyar</a>
+      </nav>
     </header>
 
     <main>

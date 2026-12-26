@@ -36,7 +36,7 @@ export const SYMBOL_CATEGORIES: SymbolCategoryMeta[] = [
   {
     id: 'empaques-cosmeticos',
     name: 'Cosméticos, Envíos y Empaques',
-    shortName: 'Empaques y PAO',
+    shortName: 'Cosméticos y Envíos',
     standard: 'ISO 780 · UE 1223/2009',
     description: 'Símbolos de caducidad tras apertura (PAO), manipulación de cajas de envío y certificaciones de producto.',
     darkSurface: false,
