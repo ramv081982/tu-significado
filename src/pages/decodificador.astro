@@ -2,11 +2,31 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import VisualDecoder from '../components/VisualDecoder';
 import { ALL_SYMBOLS } from '../data/symbols';
+import { SITE } from '../config/site';
+
+const decoderSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Decodificador Visual de Símbolos ISO - TuSignificado',
+  url: `${SITE.url}/decodificador/`,
+  inLanguage: 'es',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requiere un navegador web moderno con JavaScript habilitado.',
+  description:
+    'Herramienta interactiva gratuita para identificar símbolos del tablero del auto (ISO 2575), etiquetas de lavado (ISO 3758), electrodomésticos (IEC 60417) y plásticos RIC/SPI 1-7 filtrando por color, forma y categoría.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
 ---
 
 <BaseLayout
   title="Decodificador Visual de Símbolos ISO | TuSignificado"
   description="Identifica símbolos del tablero del auto, etiquetas de lavado, hornos, aire acondicionado, plásticos 1-7 y señales ISO filtrando por color, forma y categoría."
+  schemaJson={decoderSchema}
 >
   <section style="padding: 28px 0 48px;">
     <div class="ts-container">
@@ -20,6 +40,51 @@ import { ALL_SYMBOLS } from '../data/symbols';
       </div>
 
       <VisualDecoder client:load />
+
+      <section class="ts-spec-card" style="margin-top: 32px;">
+        <span class="ts-mono-badge" style="margin-bottom: 10px;">Guía rápida · ISO 2575 · ISO 3758 · IEC 60417 · RIC/SPI 1-7</span>
+        <h2 style="font-size: 1.35rem; margin-bottom: 10px;">Cómo filtrar símbolos por color y forma en segundos</h2>
+        <p style="margin: 0 0 14px; color: var(--ink-muted); font-size: 0.94rem;">
+          Cuando no conoces el nombre técnico de un ícono, el método más rápido consiste en combinar tres filtros del panel
+          izquierdo: categoría, color dominante y silueta geométrica. En el tablero automotriz bajo norma <strong>ISO 2575</strong>,
+          el color codifica la urgencia: rojo exige detener el motor de forma segura, ámbar o amarillo indica revisión próxima
+          y verde o azul confirma sistemas activos. En etiquetas textiles <strong>ISO 3758</strong>, la forma identifica la operación:
+          cubeta para lavado con agua, triángulo para blanqueado, cuadrado para secado, plancha para planchado y círculo para
+          limpieza profesional. Los paneles de horno y aire acondicionado siguen la norma <strong>IEC 60417</strong>, mientras
+          que los envases de plástico emplean el triángulo numerado <strong>RIC/SPI del 1 al 7</strong>.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0;">
+          <div style="padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
+            <h3 style="font-size: 0.96rem; margin-bottom: 6px;">¿Cómo busco una luz del tablero sin saber su nombre?</h3>
+            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
+              Elige la categoría Tablero del Auto y marca el color del testigo (rojo, ámbar, verde o azul). Luego compara la
+              silueta en la cuadrícula oscura para abrir la ficha con la acción recomendada.
+            </p>
+          </div>
+          <div style="padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
+            <h3 style="font-size: 0.96rem; margin-bottom: 6px;">¿Sirve para etiquetas de ropa y envases plásticos?</h3>
+            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
+              Sí. Filtra por forma de cubeta o plancha para prendas ISO 3758, o selecciona Plásticos 1-7 para verificar si un
+              recipiente PET, HDPE o PP resiste el microondas y el contacto alimentario.
+            </p>
+          </div>
+          <div style="padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
+            <h3 style="font-size: 0.96rem; margin-bottom: 6px;">¿Los resultados reemplazan el manual del fabricante?</h3>
+            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
+              Los símbolos siguen normas internacionales vigentes, pero algunos modelos incorporan variantes propias. Ante
+              una alerta crítica, contrasta siempre con el manual oficial de tu equipo o vehículo.
+            </p>
+          </div>
+        </div>
+
+        <div style="padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted); text-transform: uppercase;">Guías relacionadas:</span>
+          <a href="/guias/puedo-manejar-con-check-engine-o-abs/" class="ts-btn-outline" style="font-size: 0.82rem; padding: 6px 11px;">Check Engine y luz ABS</a>
+          <a href="/guias/plasticos-seguros-para-microondas/" class="ts-btn-outline" style="font-size: 0.82rem; padding: 6px 11px;">Plásticos 1-7 en microondas</a>
+          <a href="/guias/como-leer-etiquetas-de-lavado-sin-danar-ropa/" class="ts-btn-outline" style="font-size: 0.82rem; padding: 6px 11px;">Leer etiquetas ISO 3758</a>
+        </div>
+      </section>
     </div>
   </section>
 </BaseLayout>

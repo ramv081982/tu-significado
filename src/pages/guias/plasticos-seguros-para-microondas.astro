@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+
+const pageUrl = `${SITE.url}/guias/plasticos-seguros-para-microondas/`;
+
+const guideSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: '¿Qué plásticos del 1 al 7 son seguros para microondas y alimentos? (2026)',
+      description:
+        'Tabla comparativa de los códigos de resina RIC/SPI del 1 al 7 para identificar qué envases plásticos resisten el microondas y el contacto con alimentos.',
+      inLanguage: 'es',
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-01-15',
+      dateModified: '2026-04-01',
+      author: {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: SITE.url,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: SITE.url,
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '¿Cuál es el plástico más seguro para calentar comida en microondas?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'El polipropileno (código 5 PP) es el plástico de uso doméstico con mayor resistencia térmica para microondas, siempre que el envase muestre también el símbolo de apto para microondas y no esté rayado ni deformado.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '¿Se puede meter plástico número 1 (PET) o número 6 (PS) al microondas?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No. El PET (1) está diseñado para un solo uso en frío y se deforma con el calor; el poliestireno (6 PS) puede ablandarse y liberar estireno al calentarse con alimentos grasos o calientes.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '¿Basta con ver el número 5 en la base del envase?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'El número 5 indica la resina (PP), pero conviene confirmar además el ícono de ondas de microondas y el símbolo de copa y tenedor que certifica aptitud para contacto alimentario.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="¿Qué plásticos del 1 al 7 son seguros para microondas y alimentos? (2026) | TuSignificado"
+  description="Guía basada en el sistema RIC/SPI 1-7: identifica cuáles plásticos son seguros para microondas y alimentos (PP 5, HDPE 2, LDPE 4) y cuáles debes evitar."
+  schemaJson={guideSchema}
+>
+  <section class="ts-section" style="padding-top: 28px;">
+    <div class="ts-container" style="max-width: 920px;">
+      <nav aria-label="Ruta de navegación" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 16px;">
+        <a href="/">Inicio</a> / <a href="/categoria/plasticos-reciclaje/">Plásticos 1-7</a> / <span>Seguros para microondas</span>
+      </nav>
+
+      <span class="ts-kicker">RIC / SPI 1-7 · Seguridad alimentaria 2026</span>
+      <h1 style="font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin-bottom: 16px;">
+        ¿Qué plásticos del 1 al 7 son seguros para microondas y alimentos? (2026)
+      </h1>
+
+      <!-- Direct 40-word GEO Answer Box -->
+      <div class="ts-spec-card" style="border-left: 4px solid var(--ok-fg); background: var(--ok-bg); margin-bottom: 24px;">
+        <strong style="display: block; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--ok-fg); margin-bottom: 6px;">
+          Respuesta directa
+        </strong>
+        <p style="margin: 0; font-size: 0.98rem; color: var(--ink);">
+          El plástico <strong>número 5 (PP, polipropileno)</strong> es la opción más segura para microondas cuando lleva el
+          ícono de ondas térmicas. Los códigos <strong>2 (HDPE)</strong> y <strong>4 (LDPE)</strong> sirven para alimentos en
+          frío, mientras que <strong>1, 3, 6 y 7 sin etiqueta</strong> deben evitarse al calentar.
+        </p>
+      </div>
+
+      <article class="ts-spec-card" style="margin-bottom: 22px;">
+        <h2 style="font-size: 1.3rem; margin-bottom: 10px;">Tabla comparativa de códigos de resina RIC/SPI del 1 al 7</h2>
+        <p style="margin: 0 0 14px; color: var(--ink-muted);">
+          El número dentro del triángulo en la base de un envase corresponde al <strong>Código de Identificación de Resina
+          (RIC/SPI, ASTM D7611)</strong>. Indica el tipo de polímero para reciclaje, no automáticamente resistencia al calor.
+          Verifica siempre esta tabla junto con el símbolo
+          <a href="/simbolo/apto-para-microondas/" style="color: var(--accent); font-weight: 600;">apto para microondas</a> y
+          el ícono de <a href="/simbolo/copa-y-tenedor-apto-alimentos/" style="color: var(--accent); font-weight: 600;">copa y tenedor</a>.
+        </p>
+
+        <div style="overflow-x: auto; margin-top: 16px;">
+          <table class="ts-spec-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Resina</th>
+                <th>Alimentos en frío</th>
+                <th>Microondas</th>
+                <th>Uso típico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="/simbolo/plastico-1-pet-pete/" style="color: var(--accent); font-weight: 600;">1 PET / PETE</a></td>
+                <td>Tereftalato de polietileno</td>
+                <td>Sí (un solo uso)</td>
+                <td><strong>No</strong></td>
+                <td>Botellas de agua y refresco; se deforma con calor.</td>
+              </tr>
+              <tr>
+                <td><a href="/simbolo/plastico-2-hdpe-pead/" style="color: var(--accent); font-weight: 600;">2 HDPE / PEAD</a></td>
+                <td>Polietileno de alta densidad</td>
+                <td>Sí (estable)</td>
+                <td>Solo si lo indica el fabricante</td>
+                <td>Garrafas de leche, envases de yogur y tapas gruesas.</td>
+              </tr>
+              <tr>
+                <td><a href="/simbolo/plastico-3-pvc/" style="color: var(--crit-fg); font-weight: 600;">3 PVC</a></td>
+                <td>Policloruro de vinilo</td>
+                <td>Evitar con grasas</td>
+                <td><strong>No</strong></td>
+                <td>Blísteres industriales y filmes no alimentarios; puede liberar plastificantes.</td>
+              </tr>
+              <tr>
+                <td><a href="/simbolo/plastico-4-ldpe-pebd/" style="color: var(--accent); font-weight: 600;">4 LDPE / PEBD</a></td>
+                <td>Polietileno de baja densidad</td>
+                <td>Sí</td>
+                <td>No recomendado</td>
+                <td>Bolsas de congelación y botellas flexibles exprimibles.</td>
+              </tr>
+              <tr>
+                <td><a href="/simbolo/plastico-5-pp-polipropileno/" style="color: var(--ok-fg); font-weight: 700;">5 PP</a></td>
+                <td>Polipropileno</td>
+                <td><strong>Sí (reutilizable)</strong></td>
+                <td><strong>Sí (con ícono)</strong></td>
+                <td>Tápers herméticos, biberones y recipientes de comida preparada.</td>
+              </tr>
+              <tr>
+                <td><a href="/simbolo/plastico-6-ps-poliestireno/" style="color: var(--crit-fg); font-weight: 600;">6 PS</a></td>
+                <td>Poliestireno / unicel</td>
+                <td>Uso puntual en frío</td>
+                <td><strong>No</strong></td>
+                <td>Vasos y charolas desechables de espuma; se degrada con calor y aceite.</td>
+              </tr>
+              <tr>
+                <td><a href="/simbolo/plastico-7-otros-plasticos/" style="color: var(--accent); font-weight: 600;">7 Otros</a></td>
+                <td>Policarbonato, Tritan, PLA, mezclas</td>
+                <td>Solo si marca libre de BPA</td>
+                <td>Solo con certificación expresa</td>
+                <td>Envases multicapa o copoliésteres técnicos; revisar ficha del fabricante.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="ts-spec-card" style="margin-bottom: 22px;">
+        <h2 style="font-size: 1.25rem; margin-bottom: 10px;">4 reglas prácticas para calentar comida sin migración química</h2>
+        <ul style="margin: 0 0 16px; padding-left: 20px; color: var(--ink-muted); display: grid; gap: 8px;">
+          <li><strong>Retira o entreabre la tapa:</strong> evita acumulación de vapor y contacto de juntas blandas con salsas hirviendo.</li>
+          <li><strong>Descarta tápers rayados o blanquecinos:</strong> incluso un envase PP 5 desgastado libera más micropartículas al calentarse.</li>
+          <li><strong>Prefiere vidrio o cerámica para grasas y salsas ácidas:</strong> el aceite y el tomate alcanzan temperaturas más altas que el agua en el microondas.</li>
+          <li><strong>No reutilices envases desechables de comida rápida:</strong> suelen estar fabricados para un único servicio y sin estabilizadores térmicos.</li>
+        </ul>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--border);">
+          <a href="/decodificador/?cat=plasticos-reciclaje" class="ts-btn-primary">Verificar código en el Decodificador →</a>
+          <a href="/simuladores/" class="ts-btn-outline">Probar Simulador de Plásticos y Horno</a>
+        </div>
+      </article>
+
+      <article class="ts-spec-card">
+        <h2 style="font-size: 1.2rem; margin-bottom: 12px;">Preguntas frecuentes</h2>
+        <div style="display: grid; gap: 14px;">
+          <div>
+            <h3 style="font-size: 0.98rem; margin-bottom: 4px;">¿El código 5 PP contiene BPA?</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">
+              No. El polipropileno (PP 5) se fabrica sin bisfenol A (BPA), que históricamente se empleó en ciertos
+              policarbonatos agrupados bajo el código 7.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size: 0.98rem; margin-bottom: 4px;">¿Qué significa el símbolo de copa y tenedor junto al número?</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">
+              Certifica que el material cumple las normativas de contacto alimentario sin alterar el sabor ni transferir
+              sustancias por encima de los límites legales.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size: 0.98rem; margin-bottom: 4px;">¿Puedo congelar cualquier plástico apto para microondas?</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">
+              No necesariamente. Algunos envases rígidos se vuelven quebradizos bajo cero; busca el símbolo de copo de nieve
+              en la base para confirmar resistencia al congelador.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

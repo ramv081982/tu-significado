@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+
+const pageUrl = `${SITE.url}/guias/como-leer-etiquetas-de-lavado-sin-danar-ropa/`;
+
+const guideSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Cómo leer etiquetas de lavado de ropa (ISO 3758) en 60 segundos',
+      description:
+        'Método rápido basado en ISO 3758 y GINETEX para interpretar los 5 símbolos de las etiquetas de ropa (cubeta, triángulo, cuadrado, plancha y círculo) sin encoger ni dañar prendas.',
+      inLanguage: 'es',
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-01-15',
+      dateModified: '2026-04-01',
+      author: {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: SITE.url,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: SITE.url,
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '¿Qué significan las rayas debajo de la cubeta en la etiqueta de ropa?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Bajo la norma ISO 3758, ninguna raya indica ciclo normal, una raya indica ciclo delicado con centrifugado reducido y dos rayas exigen ciclo muy delicado para lana o seda.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '¿Qué significan los puntos dentro de la plancha o la secadora?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Los puntos representan temperatura máxima permitida: un punto equivale a temperatura baja (hasta 110 °C en plancha), dos puntos a media (hasta 150 °C) y tres puntos a alta (hasta 200 °C).',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '¿Qué pasa si un símbolo tiene una X encima?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Una cruz (X) sobre cualquiera de las cinco figuras prohíbe esa operación por completo, ya que encogería, quemaría o decoloraría la fibra textil.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Cómo leer etiquetas de lavado de ropa (ISO 3758) en 60 segundos | TuSignificado"
+  description="Aprende el sistema internacional ISO 3758 en 1 minuto: significado de la cubeta, triángulo, cuadrado, plancha, círculo, líneas de ciclo y puntos de calor."
+  schemaJson={guideSchema}
+>
+  <section class="ts-section" style="padding-top: 28px;">
+    <div class="ts-container" style="max-width: 920px;">
+      <nav aria-label="Ruta de navegación" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 16px;">
+        <a href="/">Inicio</a> / <a href="/categoria/etiquetas-ropa/">Etiquetas de Ropa</a> / <span>Guía ISO 3758</span>
+      </nav>
+
+      <span class="ts-kicker">ISO 3758 · GINETEX · Cuidado textil</span>
+      <h1 style="font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin-bottom: 16px;">
+        Cómo leer etiquetas de lavado de ropa (ISO 3758) en 60 segundos
+      </h1>
+
+      <!-- Direct 40-word GEO Answer Box -->
+      <div class="ts-spec-card" style="border-left: 4px solid var(--info-fg); background: var(--info-bg); margin-bottom: 24px;">
+        <strong style="display: block; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--info-fg); margin-bottom: 6px;">
+          Respuesta directa
+        </strong>
+        <p style="margin: 0; font-size: 0.98rem; color: var(--ink);">
+          Toda etiqueta bajo <strong>ISO 3758</strong> sigue siempre el mismo orden de 5 figuras: <strong>cubeta</strong>
+          (lavado), <strong>triángulo</strong> (blanqueado), <strong>cuadrado</strong> (secado), <strong>plancha</strong>
+          (planchado) y <strong>círculo</strong> (tintorería). Una cruz prohíbe la acción, los puntos marcan calor y las
+          rayas inferiores suavizan el ciclo.
+        </p>
+      </div>
+
+      <article class="ts-spec-card" style="margin-bottom: 22px;">
+        <h2 style="font-size: 1.3rem; margin-bottom: 10px;">Las 5 figuras oficiales de la norma ISO 3758</h2>
+        <p style="margin: 0 0 14px; color: var(--ink-muted);">
+          No hace falta memorizar decenas de dibujos: el estándar internacional <strong>ISO 3758</strong> (respaldado por
+          GINETEX) construye cada instrucción combinando una figura base con modificadores simples de temperatura, agitación
+          o prohibición.
+        </p>
+
+        <div style="overflow-x: auto; margin-top: 16px;">
+          <table class="ts-spec-table">
+            <thead>
+              <tr>
+                <th>Orden y figura</th>
+                <th>Operación</th>
+                <th>Variantes más comunes</th>
+                <th>Prohibición (con X)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Cubeta con agua</strong></td>
+                <td>Lavado doméstico</td>
+                <td>
+                  <a href="/simbolo/lavado-30-grados/" style="color: var(--accent); font-weight: 600;">30 °C</a>,
+                  <a href="/simbolo/lavado-40-grados/" style="color: var(--accent); font-weight: 600;">40 °C</a>,
+                  <a href="/simbolo/lavado-ciclo-delicado/" style="color: var(--accent); font-weight: 600;">ciclo delicado (1 raya)</a>,
+                  <a href="/simbolo/lavado-solo-a-mano/" style="color: var(--accent); font-weight: 600;">solo a mano</a>
+                </td>
+                <td><a href="/simbolo/no-lavar-con-agua/" style="color: var(--crit-fg); font-weight: 600;">No lavar con agua</a></td>
+              </tr>
+              <tr>
+                <td><strong>2. Triángulo</strong></td>
+                <td>Blanqueado</td>
+                <td>
+                  Vacío (cualquier lejía) o con dos rayas diagonales:
+                  <a href="/simbolo/blanqueado-sin-cloro-oxigeno/" style="color: var(--accent); font-weight: 600;">solo oxígeno sin cloro</a>
+                </td>
+                <td><a href="/simbolo/no-usar-lejia-cloro/" style="color: var(--crit-fg); font-weight: 600;">No usar lejía ni cloro</a></td>
+              </tr>
+              <tr>
+                <td><strong>3. Cuadrado</strong></td>
+                <td>Secado</td>
+                <td>
+                  Círculo dentro = secadora (<a href="/simbolo/secadora-temperatura-baja/" style="color: var(--accent); font-weight: 600;">1 punto baja</a>).
+                  Línea horizontal = <a href="/simbolo/secar-en-horizontal/" style="color: var(--accent); font-weight: 600;">secar en plano</a>
+                </td>
+                <td><a href="/simbolo/no-usar-secadora/" style="color: var(--crit-fg); font-weight: 600;">No usar secadora</a></td>
+              </tr>
+              <tr>
+                <td><strong>4. Plancha</strong></td>
+                <td>Planchado</td>
+                <td>
+                  <a href="/simbolo/planchar-temperatura-baja/" style="color: var(--accent); font-weight: 600;">1 punto (110 °C)</a>,
+                  2 puntos (150 °C) o 3 puntos (200 °C)
+                </td>
+                <td><a href="/simbolo/no-planchar/" style="color: var(--crit-fg); font-weight: 600;">No planchar</a></td>
+              </tr>
+              <tr>
+                <td><strong>5. Círculo</strong></td>
+                <td>Limpieza profesional</td>
+                <td>Letras P, F o W indican el solvente autorizado para tintorería</td>
+                <td><a href="/simbolo/no-limpiar-en-seco/" style="color: var(--crit-fg); font-weight: 600;">No limpiar en seco</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="ts-spec-card" style="margin-bottom: 22px;">
+        <h2 style="font-size: 1.25rem; margin-bottom: 10px;">Cómo evitar los 3 errores que arruinan más prendas</h2>
+        <ul style="margin: 0 0 16px; padding-left: 20px; color: var(--ink-muted); display: grid; gap: 8px;">
+          <li>
+            <strong>Confundir los puntos con tiempos:</strong> los puntos dentro de la cubeta, la secadora o la plancha
+            siempre miden temperatura máxima, nunca duración del ciclo.
+          </li>
+          <li>
+            <strong>Ignorar las rayas bajo la cubeta:</strong> una raya exige programa sintético o delicado con menos
+            revoluciones; dos rayas exigen ciclo lana/seda para no estirar ni apelmazar el tejido.
+          </li>
+          <li>
+            <strong>Usar secadora en algodón o lana encogible:</strong> si ves el cuadrado con círculo tachado, cuelga la
+            prenda o sécala en superficie plana para conservar la talla original.
+          </li>
+        </ul>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--border);">
+          <a href="/decodificador/?cat=etiquetas-ropa" class="ts-btn-primary">Buscar símbolo textil en el Decodificador →</a>
+          <a href="/simuladores/" class="ts-btn-outline">Armar mi etiqueta en el Simulador</a>
+        </div>
+      </article>
+
+      <article class="ts-spec-card">
+        <h2 style="font-size: 1.2rem; margin-bottom: 12px;">Preguntas frecuentes</h2>
+        <div style="display: grid; gap: 14px;">
+          <div>
+            <h3 style="font-size: 0.98rem; margin-bottom: 4px;">¿El número en la cubeta es la temperatura exacta o el máximo?</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">
+              Es siempre el límite máximo seguro. Si una prenda indica 40 °C, puedes lavarla a 30 °C o con agua fría sin
+              ningún problema.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size: 0.98rem; margin-bottom: 4px;">¿Qué significa una mano dentro de la cubeta?</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">
+              Indica lavado manual suave a máximo 40 °C sin frotar con fuerza ni retorcer la prenda al escurrir.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size: 0.98rem; margin-bottom: 4px;">¿Qué simbolizan las rayas dentro del cuadrado de secado natural?</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">
+              Una línea vertical indica secar colgado, tres líneas verticales indican secar sin escurrir, una línea horizontal
+              indica secar en plano y las líneas diagonales en la esquina superior izquierda indican secar a la sombra.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

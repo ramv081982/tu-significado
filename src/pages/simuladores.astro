@@ -1,11 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SymbolSimulators from '../components/SymbolSimulators';
+import { SITE } from '../config/site';
+
+const simulatorsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Simuladores Visuales de Símbolos ISO - TuSignificado',
+  url: `${SITE.url}/simuladores/`,
+  inLanguage: 'es',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requiere un navegador web moderno con JavaScript habilitado.',
+  description:
+    'Suite interactiva gratuita con 4 simuladores de normas ISO 2575, ISO 3758, IEC 60417 y RIC/SPI 1-7: tablero de auto con quiz de 10 testigos, armador de etiquetas de lavado, selector de horno y plásticos, y control remoto de aire acondicionado.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
 ---
 
 <BaseLayout
   title="Simuladores Interactivos: Tablero del Auto, Etiqueta de Ropa y Horno | TuSignificado"
   description="Practica y verifica símbolos reales con 3 simuladores interactivos: tablero automotriz con Quiz de 10 luces, armador de etiquetas de lavado y selector de horno y plásticos 1-7."
+  schemaJson={simulatorsSchema}
 >
   <section class="ts-section" style="padding-top: 28px;">
     <div class="ts-container">
@@ -19,6 +39,50 @@ import SymbolSimulators from '../components/SymbolSimulators';
       </p>
 
       <SymbolSimulators client:load />
+
+      <section class="ts-spec-card" style="margin-top: 32px;">
+        <span class="ts-mono-badge" style="margin-bottom: 10px;">Práctica guiada · ISO 2575 · ISO 3758 · IEC 60417 · RIC/SPI 1-7</span>
+        <h2 style="font-size: 1.35rem; margin-bottom: 10px;">Qué puedes comprobar con los 4 simuladores interactivos</h2>
+        <p style="margin: 0 0 14px; color: var(--ink-muted); font-size: 0.94rem;">
+          Los simuladores reproducen paneles reales para verificar combinaciones de símbolos sin adivinar. El simulador de
+          tablero automotriz (<strong>ISO 2575</strong>) permite encender testigos rojos, ámbar y verdes e incluye un quiz de
+          10 luces ideal para conductores nuevos o repasos de examen teórico. El armador textil (<strong>ISO 3758</strong>)
+          combina los cinco pasos de cuidado en una sola etiqueta para confirmar temperatura máxima, blanqueador, secadora y
+          plancha antes de lavar. Por último, el selector de horno y plásticos cruza funciones de cocción (<strong>IEC 60417</strong>)
+          con los códigos de resina <strong>RIC/SPI 1-7</strong>, y el control de aire acondicionado aclara iconos como Cool,
+          Dry, Fan y Heat.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0;">
+          <div style="padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
+            <h3 style="font-size: 0.96rem; margin-bottom: 6px;">¿Cómo funciona el quiz de 10 luces del tablero?</h3>
+            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
+              Muestra testigos reales del cuadro de instrumentos y evalúa si reconoces su significado y urgencia. Al
+              terminar, enlaza cada símbolo con su ficha técnica completa.
+            </p>
+          </div>
+          <div style="padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
+            <h3 style="font-size: 0.96rem; margin-bottom: 6px;">¿Para qué sirve armar una etiqueta de lavado completa?</h3>
+            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
+              Evita errores combinados, como lavar una prenda a 30 °C correctamente pero meterla en secadora a temperatura
+              alta cuando el cuadrado tachado lo prohíbe.
+            </p>
+          </div>
+          <div style="padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
+            <h3 style="font-size: 0.96rem; margin-bottom: 6px;">¿Necesito instalar algo o crear cuenta?</h3>
+            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
+              No. Todos los simuladores corren directo en el navegador, son gratuitos y no requieren registro ni descargas.
+            </p>
+          </div>
+        </div>
+
+        <div style="padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted); text-transform: uppercase;">Guías paso a paso:</span>
+          <a href="/guias/puedo-manejar-con-check-engine-o-abs/" class="ts-btn-outline" style="font-size: 0.82rem; padding: 6px 11px;">Check Engine y luz ABS</a>
+          <a href="/guias/plasticos-seguros-para-microondas/" class="ts-btn-outline" style="font-size: 0.82rem; padding: 6px 11px;">Plásticos 1-7 en microondas</a>
+          <a href="/guias/como-leer-etiquetas-de-lavado-sin-danar-ropa/" class="ts-btn-outline" style="font-size: 0.82rem; padding: 6px 11px;">Leer etiquetas ISO 3758</a>
+        </div>
+      </section>
     </div>
   </section>
 </BaseLayout>

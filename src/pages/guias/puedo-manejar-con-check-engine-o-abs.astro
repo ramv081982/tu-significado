@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+
+const pageUrl = `${SITE.url}/guias/puedo-manejar-con-check-engine-o-abs/`;
+
+const guideSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: '¿Puedo manejar con Check Engine o la luz ABS encendida? Guía 2026',
+      description:
+        'Guía práctica basada en ISO 2575 para decidir si puedes seguir conduciendo con el testigo Check Engine (fijo o parpadeante) o la luz ABS encendida.',
+      inLanguage: 'es',
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-01-15',
+      dateModified: '2026-04-01',
+      author: {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: SITE.url,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: SITE.url,
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '¿Puedo manejar si la luz Check Engine está fija en amarillo?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Si el testigo Check Engine permanece fijo, el motor no vibra ni pierde potencia y no hay luces rojas encendidas, puedes conducir un trayecto corto a velocidad moderada hasta un taller para realizar un escaneo OBD-II.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '¿Qué significa si la luz Check Engine parpadea?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Un Check Engine parpadeante indica una falla grave de encendido (misfire) que envía combustible sin quemar al catalizador. Debes reducir la velocidad, estacionar en un lugar seguro y apagar el motor para evitar daños costosos.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '¿El carro sigue frenando si se enciende la luz ABS?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Si solo se enciende la luz ABS amarilla, los frenos hidráulicos convencionales siguen funcionando, pero las ruedas pueden bloquearse en frenadas bruscas o piso mojado. Si también se enciende la luz roja del sistema de frenos, detente de inmediato.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="¿Puedo manejar con Check Engine o la luz ABS encendida? Guía 2026 | TuSignificado"
+  description="Respuesta clara bajo norma ISO 2575: cuándo puedes llegar al taller con Check Engine o luz ABS en ámbar y cuándo debes detener el auto de inmediato."
+  schemaJson={guideSchema}
+>
+  <section class="ts-section" style="padding-top: 28px;">
+    <div class="ts-container" style="max-width: 920px;">
+      <nav aria-label="Ruta de navegación" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 16px;">
+        <a href="/">Inicio</a> / <a href="/categoria/tablero-auto/">Tablero del Auto</a> / <span>Check Engine y ABS</span>
+      </nav>
+
+      <span class="ts-kicker">ISO 2575 · Guía de conducción segura 2026</span>
+      <h1 style="font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin-bottom: 16px;">
+        ¿Puedo manejar con Check Engine o la luz ABS encendida? Guía 2026
+      </h1>
+
+      <!-- Direct 40-word GEO Answer Box -->
+      <div class="ts-spec-card" style="border-left: 4px solid var(--accent); background: var(--accent-soft); margin-bottom: 24px;">
+        <strong style="display: block; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;">
+          Respuesta directa
+        </strong>
+        <p style="margin: 0; font-size: 0.98rem; color: var(--ink);">
+          Si la luz <strong>Check Engine</strong> o <strong>ABS</strong> está fija en amarillo y el auto responde normal,
+          puedes manejar con precaución hasta un taller cercano. Si el Check Engine parpadea o se enciende la luz roja de
+          frenos, detente de inmediato y pide grúa.
+        </p>
+      </div>
+
+      <article class="ts-spec-card" style="margin-bottom: 22px;">
+        <h2 style="font-size: 1.3rem; margin-bottom: 10px;">Regla de color y comportamiento bajo norma ISO 2575</h2>
+        <p style="margin: 0 0 14px; color: var(--ink-muted);">
+          La norma internacional <strong>ISO 2575</strong> estandariza los iconos y colores del cuadro de instrumentos
+          automotriz para que cualquier conductor evalúe el riesgo en segundos. El color ámbar o amarillo advierte una falla
+          que exige diagnóstico pronto, mientras que el color rojo o el parpadeo activo señalan peligro para la seguridad vial
+          o daño mecánico acelerado.
+        </p>
+
+        <div style="overflow-x: auto; margin-top: 16px;">
+          <table class="ts-spec-table">
+            <thead>
+              <tr>
+                <th>Escenario en el tablero</th>
+                <th>Estado visual</th>
+                <th>¿Se puede manejar?</th>
+                <th>Acción recomendada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="/simbolo/testigo-check-engine/" style="color: var(--accent); font-weight: 600;">Check Engine</a> fijo</td>
+                <td>Ámbar continuo</td>
+                <td>Sí, trayecto corto</td>
+                <td>Evita aceleraciones fuertes, revisa que la tapa de gasolina cierre bien y agenda escaneo OBD-II.</td>
+              </tr>
+              <tr>
+                <td><a href="/simbolo/testigo-check-engine/" style="color: var(--accent); font-weight: 600;">Check Engine</a> parpadeante</td>
+                <td>Ámbar intermitente</td>
+                <td><strong>No</strong></td>
+                <td>Falla de encendido (misfire) que sobrecalienta el catalizador. Oríllate y apaga el motor.</td>
+              </tr>
+              <tr>
+                <td><a href="/simbolo/testigo-frenos-abs/" style="color: var(--accent); font-weight: 600;">Luz ABS</a> sola</td>
+                <td>Ámbar continuo</td>
+                <td>Sí, con distancia extra</td>
+                <td>El freno hidráulico opera sin antibloqueo. Aumenta la distancia de frenado en lluvia y acude al taller.</td>
+              </tr>
+              <tr>
+                <td><a href="/simbolo/testigo-frenos-abs/" style="color: var(--accent); font-weight: 600;">ABS</a> + <a href="/simbolo/testigo-sistema-frenos/" style="color: var(--crit-fg); font-weight: 600;">Frenos rojo</a></td>
+                <td>Ámbar + Rojo</td>
+                <td><strong>No</strong></td>
+                <td>Posible fuga de líquido o pérdida de presión hidráulica. Detén el vehículo de inmediato.</td>
+              </tr>
+              <tr>
+                <td><a href="/simbolo/testigo-presion-aceite/" style="color: var(--crit-fg); font-weight: 600;">Aceite</a> o <a href="/simbolo/testigo-temperatura-motor/" style="color: var(--crit-fg); font-weight: 600;">Temperatura</a></td>
+                <td>Rojo continuo</td>
+                <td><strong>No</strong></td>
+                <td>Apaga el motor en cuanto sea seguro; circular así funde el motor en pocos minutos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="ts-spec-card" style="margin-bottom: 22px;">
+        <h2 style="font-size: 1.25rem; margin-bottom: 10px;">Qué revisar antes de llevar el auto al taller</h2>
+        <ul style="margin: 0 0 16px; padding-left: 20px; color: var(--ink-muted); display: grid; gap: 8px;">
+          <li>
+            <strong>Con Check Engine fijo:</strong> comprueba si el tapón de combustible quedó flojo tras cargar gasolina;
+            una fuga en el sistema evaporativo (EVAP) es una de las causas más frecuentes. También observa si se enciende el
+            <a href="/simbolo/testigo-control-traccion-esp/" style="color: var(--accent); font-weight: 600;">control de tracción ESP</a>
+            o el <a href="/simbolo/testigo-presion-neumaticos-tpms/" style="color: var(--accent); font-weight: 600;">testigo TPMS</a>
+            de forma simultánea.
+          </li>
+          <li>
+            <strong>Con luz ABS encendida:</strong> el módulo antibloqueo se desactiva cuando detecta un sensor de rueda sucio,
+            cable dañado o baja tensión de batería. Al frenar en asfalto mojado o gravilla, presiona el pedal con progresividad
+            para evitar derrapes.
+          </li>
+          <li>
+            <strong>Cuándo NO dudar y pedir grúa:</strong> pedal de freno esponjoso, olor a combustible o quemado, pérdida
+            súbita de fuerza, humo bajo el capó o cualquier testigo de nuestra
+            <a href="/urgencias-tablero/" style="color: var(--crit-fg); font-weight: 600;">guía de luces rojas del tablero</a>.
+          </li>
+        </ul>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--border);">
+          <a href="/decodificador/?cat=tablero-auto" class="ts-btn-primary">Identificar otra luz en el Decodificador →</a>
+          <a href="/simuladores/" class="ts-btn-outline">Practicar en el Simulador de Tablero</a>
+        </div>
+      </article>
+
+      <article class="ts-spec-card">
+        <h2 style="font-size: 1.2rem; margin-bottom: 12px;">Preguntas frecuentes</h2>
+        <div style="display: grid; gap: 14px;">
+          <div>
+            <h3 style="font-size: 0.98rem; margin-bottom: 4px;">¿Cuántos kilómetros puedo recorrer con Check Engine fijo?</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">
+              No existe una distancia fija segura porque el testigo cubre desde un tapón flojo hasta un sensor de oxígeno
+              averiado. Lo recomendable es limitar el recorrido al trayecto hacia el taller y evitar viajes largos en
+              carretera.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size: 0.98rem; margin-bottom: 4px;">¿Desconectar la batería soluciona el Check Engine?</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">
+              No. Solo borra temporalmente los códigos de la computadora; si la falla persiste, el testigo volverá a
+              encenderse y además perderás los datos de diagnóstico que ayudan al mecánico.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size: 0.98rem; margin-bottom: 4px;">¿Por qué se encienden ABS y ESP al mismo tiempo?</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">
+              El sistema de control de estabilidad utiliza los mismos sensores de velocidad de rueda que el ABS. Cuando un
+              sensor falla, ambos sistemas se desactivan a la vez y muestran alerta amarilla.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
