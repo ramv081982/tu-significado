@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada (404) | TuSignificado"
+  description="No encontramos la página solicitada en TuSignificado. Usa el decodificador visual de 122 símbolos ISO o los 4 simuladores interactivos."
+>
+  <section class="ts-section" style="padding: 64px 0; text-align: center;">
+    <div class="ts-container" style="max-width: 620px;">
+      <span class="ts-kicker">Error 404</span>
+      <h1 style="font-size: 2rem; margin-bottom: 12px;">No encontramos esa página</h1>
+      <p style="color: var(--ink-muted); margin: 0 0 24px;">
+        El enlace no existe o fue movido. Puedes identificar cualquier símbolo técnico en el decodificador visual o probar nuestros 4 simuladores.
+      </p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="/decodificador/" class="ts-btn-primary">Abrir Decodificador →</a>
+        <a href="/simuladores/" class="ts-btn-outline">Ver 4 Simuladores</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
