@@ -1,0 +1,33 @@
+# TuSignificado
+
+> Decodificador visual gratuito en español de 122 símbolos técnicos estandarizados bajo normas internacionales oficiales: luces del tablero del auto (ISO 2575), etiquetas de lavado y cuidado textil (ISO 3758 / GINETEX), íconos de hornos, lavadoras y aire acondicionado (IEC 60417), códigos de plásticos y reciclaje del 1 al 7 (RIC / SPI / ASTM D7611), empaques y cosméticos PAO (ISO 780 / UE 1223/2009) y señales de seguridad industrial (ISO 7010).
+
+## Ventajas Clave
+- 122 pictogramas vectoriales SVG nítidos y filtrables en tiempo real por color, forma geométrica y categoría sin registro.
+- 4 simuladores visuales interactivos para identificar testigos del auto, armar etiquetas de lavado, verificar plásticos 1-7 en microondas y descifrar controles de horno y aire acondicionado.
+- Cada ficha técnica detalla código normativo oficial, nivel de urgencia, significado exacto y qué acción tomar de inmediato.
+
+## Herramientas Visuales Interactivas
+- [Inicio TuSignificado](https://tusignificado.online/): Buscador visual y acceso rápido a las 6 categorías normativas.
+- [Decodificador Visual de Símbolos por Color y Forma](https://tusignificado.online/decodificador/): Filtro interactivo por color (rojo, ámbar, verde, azul, blanco/negro) y forma geométrica.
+- [4 Simuladores Visuales Interactivos](https://tusignificado.online/simuladores/): Simulador de tablero de auto con quiz, constructor de etiquetas de ropa, verificador de plásticos 1-7 y simulador de horno/aire acondicionado.
+- [Luces Rojas del Tablero: Cuándo Detener el Motor](https://tusignificado.online/urgencias-tablero/): Guía de triaje rápido para testigos críticos ISO 2575.
+- [Catálogo Completo de 122 Símbolos](https://tusignificado.online/simbolos/)
+
+## Categorías Normativas (6 Pilares)
+- [Luces y Testigos del Tablero del Auto (ISO 2575)](https://tusignificado.online/categoria/tablero-auto/): 32 testigos rojos, amarillos, verdes y azules.
+- [Símbolos de Lavado y Etiquetas de Ropa (ISO 3758 / GINETEX)](https://tusignificado.online/categoria/etiquetas-ropa/): 26 íconos de lavado, lejía, secadora, plancha y tintorería.
+- [Símbolos de Horno, Lavadora y Aire Acondicionado (IEC 60417)](https://tusignificado.online/categoria/electrodomesticos/): 24 funciones de horno eléctrico, aire acondicionado y lavadora.
+- [Plásticos del 1 al 7 y Reciclaje (RIC / SPI)](https://tusignificado.online/categoria/plasticos-reciclaje/): 12 códigos de resina (1 PET a 7 Otros) y seguridad alimentaria/microondas.
+- [Empaques, Envíos y Cosméticos PAO (ISO 780)](https://tusignificado.online/categoria/empaques-cosmeticos/): 14 íconos de tarro abierto 6M/12M, reloj de arena, marcado CE y manipulación de cajas.
+- [Señales de Seguridad, Peligro y Emergencia (ISO 7010)](https://tusignificado.online/categoria/seguridad-iso/): 14 señales internacionales de riesgo eléctrico, inflamable, tóxico, prohibición y evacuación.
+
+## Guías Prácticas Destacadas
+- [¿Puedo manejar con Check Engine o luz ABS encendida?](https://tusignificado.online/guias/puedo-manejar-con-check-engine-o-abs/)
+- [Cómo leer etiquetas de lavado de ropa (ISO 3758) en 60 segundos](https://tusignificado.online/guias/como-leer-etiquetas-de-lavado-sin-danar-ropa/)
+- [¿Qué plásticos del 1 al 7 son seguros para microondas y alimentos?](https://tusignificado.online/guias/plasticos-seguros-para-microondas/)
+
+## Metodología e Índice Completo
+- [Metodología y Normas ISO / IEC / GINETEX / SPI](https://tusignificado.online/metodologia/)
+- [Acerca de TuSignificado](https://tusignificado.online/acerca/)
+- [Sitemap XML Completo (142 URLs)](https://tusignificado.online/sitemap-index.xml)
