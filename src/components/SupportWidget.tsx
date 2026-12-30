@@ -38,11 +38,11 @@ export default function SupportWidget() {
       </div>
 
       {/* Two Global Payment Methods */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(290px, 100%), 1fr))', gap: 16 }}>
         {/* Card / Apple Pay via Gumroad */}
         <article className="ts-spec-card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <span className="ts-mono-badge ts-badge-info">Opción 1 · Tarjeta / Apple Pay / Google Pay</span>
-          <h3 style={{ fontSize: '1.2rem' }}>Aporte rápido con tarjeta</h3>
+          <h2 style={{ fontSize: '1.2rem' }}>Aporte rápido con tarjeta</h2>
           <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--ink-muted)' }}>
             Procesado de forma segura por Gumroad en tu moneda local. Sin suscripciones ni cargos recurrentes.
           </p>
@@ -86,7 +86,7 @@ export default function SupportWidget() {
         {/* Binance Pay */}
         <article className="ts-spec-card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <span className="ts-mono-badge ts-badge-warn">Opción 2 · Cripto sin comisiones</span>
-          <h3 style={{ fontSize: '1.2rem' }}>Binance Pay (Global 0% comisión)</h3>
+          <h2 style={{ fontSize: '1.2rem' }}>Binance Pay (Global 0% comisión)</h2>
           <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--ink-muted)' }}>
             Si usas Binance, puedes enviar cualquier monto en USDT o USDC desde la app en <strong>Pay → Enviar → Binance ID</strong>.
           </p>

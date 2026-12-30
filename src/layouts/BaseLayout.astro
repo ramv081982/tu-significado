@@ -44,6 +44,8 @@ const orgSchema = {
     <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#141413" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -65,6 +67,7 @@ const orgSchema = {
     {schemaJson && <script type="application/ld+json" set:html={JSON.stringify(schemaJson)} />}
   </head>
   <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="ts-header">
       <div class="ts-header-inner">
         <a href="/" class="ts-brand" aria-label="TuSignificado Inicio">
@@ -106,7 +109,7 @@ const orgSchema = {
       </nav>
     </header>
 
-    <main>
+    <main id="contenido">
       <slot />
     </main>
 
@@ -123,7 +126,7 @@ const orgSchema = {
             </p>
           </div>
           <div>
-            <h4>Categorías</h4>
+            <p class="ts-footer-heading">Categorías</p>
             <ul>
               <li><a href="/categoria/tablero-auto/">Tablero del Auto (ISO 2575)</a></li>
               <li><a href="/categoria/etiquetas-ropa/">Etiquetas de Ropa (ISO 3758)</a></li>
@@ -132,7 +135,7 @@ const orgSchema = {
             </ul>
           </div>
           <div>
-            <h4>Guías y Simuladores</h4>
+            <p class="ts-footer-heading">Guías y Simuladores</p>
             <ul>
               <li><a href="/simuladores/">4 Simuladores Interactivos</a></li>
               <li><a href="/urgencias-tablero/">Luces rojas del tablero</a></li>
@@ -141,7 +144,7 @@ const orgSchema = {
             </ul>
           </div>
           <div>
-            <h4>Proyecto</h4>
+            <p class="ts-footer-heading">Proyecto</p>
             <ul>
               <li><a href="/apoyar/">Apoyar el proyecto</a></li>
               <li><a href="/acerca/">Acerca de TuSignificado</a></li>

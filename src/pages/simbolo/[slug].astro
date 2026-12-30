@@ -22,6 +22,29 @@ const related = symbol.relatedSlugs
   .map((s) => SYMBOL_BY_SLUG[s])
   .filter((item): item is OfficialSymbol => Boolean(item));
 
+function truncateDescription(text: string, maxLen = 158): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const cut = (lastSpace > 40 ? sliced.slice(0, lastSpace) : sliced).replace(/[,;:\s.]+$/, '');
+  return `${cut}.`;
+}
+
+const fullTitle = `${symbol.name}: Significado | TuSignificado`;
+const pageTitle =
+  fullTitle.length <= 65 ? fullTitle : `${symbol.shortName}: Qué Significa | TuSignificado`;
+
+const descLong = `${symbol.summary} Norma ${symbol.standard}. Causas, urgencia y qué hacer.`;
+const descMedium = `${symbol.summary} Norma ${symbol.standard}. Qué hacer y evitar.`;
+const descShort = `${symbol.summary} Norma ${symbol.standard}.`;
+const pageDescription =
+  descLong.length <= 158
+    ? descLong
+    : descMedium.length <= 158
+      ? descMedium
+      : truncateDescription(descShort, 158);
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -47,8 +70,8 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title={`${symbol.name}: Qué significa y qué hacer | TuSignificado`}
-  description={`${symbol.summary} Norma ${symbol.standard}. Consulta causas comunes, nivel de urgencia y pasos recomendados.`}
+  title={pageTitle}
+  description={pageDescription}
   schemaJson={faqSchema}
 >
   <section class="ts-section" style="padding-top: 28px;">
@@ -67,7 +90,7 @@ const faqSchema = {
             <SymbolGlyph glyph={symbol.glyph} color={symbol.color} size={68} darkSurface={cat.darkSurface} />
           </div>
 
-          <div style="flex: 1; min-width: 240px;">
+          <div style="flex: 1; min-width: min(240px, 100%);">
             <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
               <span class="ts-mono-badge">{symbol.standard}</span>
               <span class="ts-mono-badge">{cat.name}</span>
@@ -113,7 +136,7 @@ const faqSchema = {
       </script>
 
       <!-- Immediate Action & Avoid Boxes -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; margin-bottom: 20px;">
         <article class="ts-spec-card" style="border-left: 4px solid var(--ok-fg);">
           <span class="ts-mono-badge ts-badge-ok" style="margin-bottom: 8px;">Acción recomendada</span>
           <h2 style="font-size: 1.15rem; margin-bottom: 8px;">Qué debes hacer</h2>

@@ -154,7 +154,7 @@ export default function SymbolSimulators() {
           </div>
 
           {!quizMode ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 18 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 18 }}>
               <div className="ts-dash-console">
                 <div className="ts-cluster-head">
                   <span>Panel de Instrumentos · Haz clic en un testigo</span>
@@ -292,7 +292,7 @@ export default function SymbolSimulators() {
 
       {/* SIMULATOR 2: LAUNDRY CARE TAG BUILDER */}
       {tab === 'ropa' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))', gap: 20 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(310px, 100%), 1fr))', gap: 20 }}>
           <div className="ts-spec-card" style={{ display: 'grid', gap: 16 }}>
             <div>
               <h2 style={{ fontSize: '1.25rem' }}>Armador de Etiqueta de Ropa (ISO 3758)</h2>
@@ -392,7 +392,7 @@ export default function SymbolSimulators() {
 
       {/* SIMULATOR 3: OVEN DIAL & PLASTICS 1-7 */}
       {tab === 'horno-plasticos' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))', gap: 20 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(310px, 100%), 1fr))', gap: 20 }}>
           {/* Oven Dial Simulator */}
           <article className="ts-spec-card" style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
             <span className="ts-mono-badge">IEC 60417 · Horno Eléctrico</span>
@@ -431,7 +431,7 @@ export default function SymbolSimulators() {
           <article className="ts-spec-card" style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
             <span className="ts-mono-badge">RIC / SPI · Códigos 1 al 7</span>
             <h2 style={{ fontSize: '1.25rem' }}>Semáforo de Plásticos (Microondas y Reciclaje)</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(76px, 1fr))', gap: 8 }}>
               {plasticList.map((pl) => (
                 <button
                   key={pl.slug}
@@ -497,7 +497,7 @@ export default function SymbolSimulators() {
 
       {/* SIMULATOR 4: AC REMOTE CONTROL */}
       {tab === 'aire' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 20 }}>
           <div className="ts-spec-card" style={{ maxWidth: 380, width: '100%', margin: '0 auto', background: '#f0f2f5', border: '2px solid #cbd5e1' }}>
             <div
               style={{

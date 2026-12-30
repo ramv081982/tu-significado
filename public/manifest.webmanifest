@@ -1,0 +1,28 @@
+{
+  "name": "TuSignificado",
+  "short_name": "TuSignificado",
+  "description": "Decodificador visual en español de símbolos oficiales ISO, tablero del auto, etiquetas de ropa, hornos y plásticos 1-7.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "es",
+  "theme_color": "#141413",
+  "background_color": "#F5F5F2",
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

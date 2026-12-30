@@ -30,8 +30,8 @@ const featuredSymbols = featuredSlugs.map((s) => SYMBOL_BY_SLUG[s]).filter(Boole
 ---
 
 <BaseLayout
-  title="TuSignificado | Decodificador Visual de Símbolos ISO, Tablero de Auto y Etiquetas"
-  description="Identifica en segundos el significado de luces del tablero del auto (ISO 2575), etiquetas de lavado de ropa (ISO 3758), hornos, plásticos 1-7 y señales de seguridad."
+  title="TuSignificado | Decodificador de Símbolos ISO, Auto y Ropa"
+  description="Identifica en segundos luces del tablero del auto (ISO 2575), etiquetas de ropa (ISO 3758), hornos, plásticos 1-7 y señales ISO de seguridad."
 >
   <section class="ts-hero">
     <div class="ts-container">
@@ -89,7 +89,7 @@ const featuredSymbols = featuredSlugs.map((s) => SYMBOL_BY_SLUG[s]).filter(Boole
               </a>
             ))}
           </div>
-          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cluster-border); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.78rem; color: #9ca3af;">
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cluster-border); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.78rem; color: #9ca3af;">
             <span>Rojo = Detener · Ámbar = Revisar · Verde/Azul = Activo</span>
             <a href="/urgencias-tablero/" style="color: #fca5a5; font-weight: 600;">Guía luces rojas →</a>
           </div>
