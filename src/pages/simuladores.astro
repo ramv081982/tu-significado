@@ -3,32 +3,88 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SymbolSimulators from '../components/SymbolSimulators';
 import { SITE } from '../config/site';
 
+const simulatorsFaqs = [
+  {
+    question: '¿Cómo funciona el quiz de 10 luces del tablero?',
+    answer:
+      'Muestra testigos reales del cuadro de instrumentos y evalúa si reconoces su significado y urgencia. Al terminar, enlaza cada símbolo con su ficha técnica completa.',
+  },
+  {
+    question: '¿Para qué sirve armar una etiqueta de lavado completa?',
+    answer:
+      'Evita errores combinados, como lavar una prenda a 30 °C correctamente pero meterla en secadora a temperatura alta cuando el cuadrado tachado lo prohíbe.',
+  },
+  {
+    question: '¿Necesito instalar algo o crear cuenta?',
+    answer:
+      'No. Todos los simuladores corren directo en el navegador, son gratuitos y no requieren registro ni descargas.',
+  },
+];
+
 const simulatorsSchema = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'Simuladores Visuales de Símbolos ISO - TuSignificado',
-  url: `${SITE.url}/simuladores/`,
-  inLanguage: 'es',
-  applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Any',
-  browserRequirements: 'Requiere un navegador web moderno con JavaScript habilitado.',
-  description:
-    'Suite interactiva gratuita con 4 simuladores de normas ISO 2575, ISO 3758, IEC 60417 y RIC/SPI 1-7: tablero de auto con quiz de 10 testigos, armador de etiquetas de lavado, selector de horno y plásticos, y control remoto de aire acondicionado.',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      name: 'Simuladores Visuales de Símbolos ISO - TuSignificado',
+      url: `${SITE.url}/simuladores/`,
+      inLanguage: 'es',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requiere un navegador web moderno con JavaScript habilitado.',
+      description:
+        'Suite interactiva gratuita con 4 simuladores de normas ISO 2575, ISO 3758, IEC 60417 y RIC/SPI 1-7: tablero de auto con quiz de 10 testigos, armador de etiquetas de lavado, selector de horno y plásticos, y control remoto de aire acondicionado.',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Inicio',
+          item: `${SITE.url}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Simuladores Visuales',
+          item: `${SITE.url}/simuladores/`,
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: simulatorsFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
 };
 ---
 
 <BaseLayout
-  title="Simuladores Visuales: Auto, Ropa, Horno y Aire | TuSignificado"
+  title="4 Simuladores Visuales de Símbolos: Auto, Ropa, Horno y Aire"
   description="Practica con 4 simuladores interactivos: tablero de auto con quiz, etiquetas de lavado, horno, plásticos 1-7 y control de aire acondicionado."
   schemaJson={simulatorsSchema}
 >
   <section class="ts-section" style="padding-top: 28px;">
     <div class="ts-container">
+      <nav aria-label="Ruta de navegación" class="ts-breadcrumb">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Simuladores Visuales</span>
+      </nav>
+
       <span class="ts-kicker">4 herramientas prácticas · 100% interactivo</span>
       <h1 style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 10px;">
         Simuladores Visuales de Símbolos ISO
@@ -53,27 +109,13 @@ const simulatorsSchema = {
           Dry, Fan y Heat.
         </p>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0;">
-          <div style="padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
-            <h3 style="font-size: 0.96rem; margin-bottom: 6px;">¿Cómo funciona el quiz de 10 luces del tablero?</h3>
-            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
-              Muestra testigos reales del cuadro de instrumentos y evalúa si reconoces su significado y urgencia. Al
-              terminar, enlaza cada símbolo con su ficha técnica completa.
-            </p>
-          </div>
-          <div style="padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
-            <h3 style="font-size: 0.96rem; margin-bottom: 6px;">¿Para qué sirve armar una etiqueta de lavado completa?</h3>
-            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
-              Evita errores combinados, como lavar una prenda a 30 °C correctamente pero meterla en secadora a temperatura
-              alta cuando el cuadrado tachado lo prohíbe.
-            </p>
-          </div>
-          <div style="padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
-            <h3 style="font-size: 0.96rem; margin-bottom: 6px;">¿Necesito instalar algo o crear cuenta?</h3>
-            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
-              No. Todos los simuladores corren directo en el navegador, son gratuitos y no requieren registro ni descargas.
-            </p>
-          </div>
+        <div class="ts-faq-grid">
+          {simulatorsFaqs.map((faq) => (
+            <div class="ts-faq-card">
+              <h3 style="font-size: 0.96rem; margin-bottom: 6px;">{faq.question}</h3>
+              <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">{faq.answer}</p>
+            </div>
+          ))}
         </div>
 
         <div style="padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">

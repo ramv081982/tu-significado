@@ -4,32 +4,88 @@ import VisualDecoder from '../components/VisualDecoder';
 import { ALL_SYMBOLS } from '../data/symbols';
 import { SITE } from '../config/site';
 
+const decoderFaqs = [
+  {
+    question: '¿Cómo busco una luz del tablero sin saber su nombre?',
+    answer:
+      'Elige la categoría Tablero del Auto y marca el color del testigo (rojo, ámbar, verde o azul). Luego compara la silueta en la cuadrícula oscura para abrir la ficha con la acción recomendada.',
+  },
+  {
+    question: '¿Sirve para etiquetas de ropa y envases plásticos?',
+    answer:
+      'Sí. Filtra por forma de cubeta o plancha para prendas ISO 3758, o selecciona Plásticos 1-7 para verificar si un recipiente PET, HDPE o PP resiste el microondas y el contacto alimentario.',
+  },
+  {
+    question: '¿Los resultados reemplazan el manual del fabricante?',
+    answer:
+      'Los símbolos siguen normas internacionales vigentes, pero algunos modelos incorporan variantes propias. Ante una alerta crítica, contrasta siempre con el manual oficial de tu equipo o vehículo.',
+  },
+];
+
 const decoderSchema = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'Decodificador Visual de Símbolos ISO - TuSignificado',
-  url: `${SITE.url}/decodificador/`,
-  inLanguage: 'es',
-  applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Any',
-  browserRequirements: 'Requiere un navegador web moderno con JavaScript habilitado.',
-  description:
-    'Herramienta interactiva gratuita para identificar símbolos del tablero del auto (ISO 2575), etiquetas de lavado (ISO 3758), electrodomésticos (IEC 60417) y plásticos RIC/SPI 1-7 filtrando por color, forma y categoría.',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      name: 'Decodificador Visual de Símbolos ISO - TuSignificado',
+      url: `${SITE.url}/decodificador/`,
+      inLanguage: 'es',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requiere un navegador web moderno con JavaScript habilitado.',
+      description:
+        'Herramienta interactiva gratuita para identificar símbolos del tablero del auto (ISO 2575), etiquetas de lavado (ISO 3758), electrodomésticos (IEC 60417) y plásticos RIC/SPI 1-7 filtrando por color, forma y categoría.',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Inicio',
+          item: `${SITE.url}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Decodificador Visual',
+          item: `${SITE.url}/decodificador/`,
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: decoderFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
 };
 ---
 
 <BaseLayout
-  title="Decodificador Visual de Símbolos ISO | TuSignificado"
+  title="Decodificador Visual de Símbolos por Color y Forma | Gratis"
   description="Identifica símbolos del tablero del auto, etiquetas de lavado, hornos, aire acondicionado, plásticos 1-7 y señales ISO filtrando por color, forma y categoría."
   schemaJson={decoderSchema}
 >
   <section style="padding: 28px 0 48px;">
     <div class="ts-container">
+      <nav aria-label="Ruta de navegación" class="ts-breadcrumb">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Decodificador Visual</span>
+      </nav>
+
       <div style="margin-bottom: 22px;">
         <span class="ts-kicker">Herramienta interactiva · {ALL_SYMBOLS.length} símbolos</span>
         <h1 style="font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 8px;">Decodificador Visual de Símbolos</h1>
@@ -54,28 +110,13 @@ const decoderSchema = {
           que los envases de plástico emplean el triángulo numerado <strong>RIC/SPI del 1 al 7</strong>.
         </p>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0;">
-          <div style="padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
-            <h3 style="font-size: 0.96rem; margin-bottom: 6px;">¿Cómo busco una luz del tablero sin saber su nombre?</h3>
-            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
-              Elige la categoría Tablero del Auto y marca el color del testigo (rojo, ámbar, verde o azul). Luego compara la
-              silueta en la cuadrícula oscura para abrir la ficha con la acción recomendada.
-            </p>
-          </div>
-          <div style="padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
-            <h3 style="font-size: 0.96rem; margin-bottom: 6px;">¿Sirve para etiquetas de ropa y envases plásticos?</h3>
-            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
-              Sí. Filtra por forma de cubeta o plancha para prendas ISO 3758, o selecciona Plásticos 1-7 para verificar si un
-              recipiente PET, HDPE o PP resiste el microondas y el contacto alimentario.
-            </p>
-          </div>
-          <div style="padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
-            <h3 style="font-size: 0.96rem; margin-bottom: 6px;">¿Los resultados reemplazan el manual del fabricante?</h3>
-            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
-              Los símbolos siguen normas internacionales vigentes, pero algunos modelos incorporan variantes propias. Ante
-              una alerta crítica, contrasta siempre con el manual oficial de tu equipo o vehículo.
-            </p>
-          </div>
+        <div class="ts-faq-grid">
+          {decoderFaqs.map((faq) => (
+            <div class="ts-faq-card">
+              <h3 style="font-size: 0.96rem; margin-bottom: 6px;">{faq.question}</h3>
+              <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">{faq.answer}</p>
+            </div>
+          ))}
         </div>
 
         <div style="padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">

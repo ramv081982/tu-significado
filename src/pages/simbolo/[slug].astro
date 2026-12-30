@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SymbolGlyph from '../../components/SymbolGlyph';
+import { SITE } from '../../config/site';
 import { ALL_SYMBOLS, SYMBOL_BY_SLUG } from '../../data/symbols';
 import { CATEGORY_MAP, COLOR_LABELS, SHAPE_LABELS, URGENCY_LABELS } from '../../data/categories';
 import type { OfficialSymbol } from '../../data/types';
+import { buildSymbolDescription, buildSymbolTitle, getSymbolFunnel } from '../../utils/symbolSeo';
 
 export function getStaticPaths() {
   return ALL_SYMBOLS.map((symbol) => ({
@@ -22,48 +24,61 @@ const related = symbol.relatedSlugs
   .map((s) => SYMBOL_BY_SLUG[s])
   .filter((item): item is OfficialSymbol => Boolean(item));
 
-function truncateDescription(text: string, maxLen = 158): string {
-  const clean = text.replace(/\s+/g, ' ').trim();
-  if (clean.length <= maxLen) return clean;
-  const sliced = clean.slice(0, maxLen - 1);
-  const lastSpace = sliced.lastIndexOf(' ');
-  const cut = (lastSpace > 40 ? sliced.slice(0, lastSpace) : sliced).replace(/[,;:\s.]+$/, '');
-  return `${cut}.`;
-}
+const pageTitle = buildSymbolTitle(symbol);
+const pageDescription = buildSymbolDescription(symbol);
+const funnel = getSymbolFunnel(symbol);
 
-const fullTitle = `${symbol.name}: Significado | TuSignificado`;
-const pageTitle =
-  fullTitle.length <= 65 ? fullTitle : `${symbol.shortName}: Qué Significa | TuSignificado`;
+const symbolFaqs = [
+  {
+    question: `¿Qué significa el símbolo ${symbol.name}?`,
+    answer: `${symbol.summary} ${symbol.meaning}`,
+  },
+  {
+    question: `¿Qué debo hacer cuando aparece ${symbol.shortName}?`,
+    answer: symbol.immediateAction,
+  },
+  {
+    question: `¿Qué debo evitar ante ${symbol.shortName}?`,
+    answer: symbol.doNot,
+  },
+];
 
-const descLong = `${symbol.summary} Norma ${symbol.standard}. Causas, urgencia y qué hacer.`;
-const descMedium = `${symbol.summary} Norma ${symbol.standard}. Qué hacer y evitar.`;
-const descShort = `${symbol.summary} Norma ${symbol.standard}.`;
-const pageDescription =
-  descLong.length <= 158
-    ? descLong
-    : descMedium.length <= 158
-      ? descMedium
-      : truncateDescription(descShort, 158);
-
-const faqSchema = {
+const symbolSchema = {
   '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
+  '@graph': [
     {
-      '@type': 'Question',
-      name: `¿Qué significa el símbolo ${symbol.name}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${symbol.summary} ${symbol.meaning}`,
-      },
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Inicio',
+          item: `${SITE.url}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: cat.name,
+          item: `${SITE.url}/categoria/${cat.id}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: symbol.shortName,
+          item: `${SITE.url}/simbolo/${symbol.slug}/`,
+        },
+      ],
     },
     {
-      '@type': 'Question',
-      name: `¿Qué debo hacer cuando aparece ${symbol.shortName}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: symbol.immediateAction,
-      },
+      '@type': 'FAQPage',
+      mainEntity: symbolFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
     },
   ],
 };
@@ -72,12 +87,16 @@ const faqSchema = {
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
-  schemaJson={faqSchema}
+  schemaJson={symbolSchema}
 >
   <section class="ts-section" style="padding-top: 28px;">
     <div class="ts-container" style="max-width: 960px;">
-      <nav aria-label="Ruta de navegación" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 18px;">
-        <a href="/">Inicio</a> / <a href={`/decodificador/?cat=${cat.id}`}>{cat.shortName}</a> / <span>{symbol.shortName}</span>
+      <nav aria-label="Ruta de navegación" class="ts-breadcrumb">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href={`/categoria/${cat.id}/`}>{cat.name}</a>
+        <span aria-hidden="true">/</span>
+        <span>{symbol.shortName}</span>
       </nav>
 
       <!-- Top Spec Header -->
@@ -163,30 +182,63 @@ const faqSchema = {
         </ul>
 
         <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Ficha de especificación</h3>
-        <table class="ts-spec-table">
-          <tbody>
-            <tr>
-              <th>Estándar / Norma</th>
-              <td style="font-family: var(--font-mono);">{symbol.standard}</td>
-            </tr>
-            <tr>
-              <th>Categoría</th>
-              <td>{cat.name}</td>
-            </tr>
-            <tr>
-              <th>Color visual</th>
-              <td>{COLOR_LABELS[symbol.color]}</td>
-            </tr>
-            <tr>
-              <th>Forma geométrica</th>
-              <td>{SHAPE_LABELS[symbol.shape]}</td>
-            </tr>
-            <tr>
-              <th>También buscado como</th>
-              <td>{symbol.aliases.join(', ')}</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="ts-table-wrap">
+          <table class="ts-spec-table">
+            <tbody>
+              <tr>
+                <th>Estándar / Norma</th>
+                <td style="font-family: var(--font-mono);">{symbol.standard}</td>
+              </tr>
+              <tr>
+                <th>Categoría</th>
+                <td>{cat.name}</td>
+              </tr>
+              <tr>
+                <th>Color visual</th>
+                <td>{COLOR_LABELS[symbol.color]}</td>
+              </tr>
+              <tr>
+                <th>Forma geométrica</th>
+                <td>{SHAPE_LABELS[symbol.shape]}</td>
+              </tr>
+              <tr>
+                <th>También buscado como</th>
+                <td>{symbol.aliases.join(', ')}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Contextual Interactive Simulator & Decoder Funnel -->
+      <section class="ts-cta-funnel" style="margin-bottom: 20px;">
+        <span class="ts-mono-badge ts-badge-warn">{funnel.badge}</span>
+        <h2 style="font-size: 1.22rem;">{funnel.heading}</h2>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--ink-muted); max-width: 66ch;">{funnel.body}</p>
+        <div class="ts-cta-actions">
+          {funnel.links.map((link) => (
+            <a
+              href={link.href}
+              class={link.variant === 'primary' ? 'ts-btn-primary' : 'ts-btn-outline'}
+              style="font-size: 0.84rem; padding: 8px 14px;"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Visible FAQ matching FAQPage JSON-LD -->
+      <article class="ts-spec-card" style="margin-bottom: 24px;">
+        <h2 style="font-size: 1.2rem; margin-bottom: 12px;">Preguntas frecuentes sobre {symbol.shortName}</h2>
+        <div class="ts-faq-list">
+          {symbolFaqs.map((faq) => (
+            <div>
+              <h3 style="font-size: 0.98rem; margin-bottom: 4px;">{faq.question}</h3>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
       </article>
 
       {related.length > 0 && (

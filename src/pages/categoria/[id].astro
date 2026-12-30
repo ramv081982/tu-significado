@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SymbolGlyph from '../../components/SymbolGlyph';
+import { SITE } from '../../config/site';
 import { SYMBOL_CATEGORIES } from '../../data/categories';
 import { getSymbolsByCategory } from '../../data/symbols';
-import type { SymbolCategoryMeta } from '../../data/types';
+import type { SymbolCategoryId, SymbolCategoryMeta } from '../../data/types';
+import { getCategoryFunnel } from '../../utils/symbolSeo';
 
 export function getStaticPaths() {
   return SYMBOL_CATEGORIES.map((category) => ({
@@ -18,8 +20,9 @@ interface Props {
 
 const { category } = Astro.props;
 const symbols = getSymbolsByCategory(category.id);
+const funnel = getCategoryFunnel(category.id, true);
 
-const SEO_COPY: Record<string, { h1: string; title: string; desc: string; tip: string }> = {
+const SEO_COPY: Record<SymbolCategoryId, { h1: string; title: string; desc: string; tip: string }> = {
   'tablero-auto': {
     h1: 'Luces y Testigos del Tablero del Auto (ISO 2575)',
     title: 'Luces del Tablero del Auto (ISO 2575) | TuSignificado',
@@ -58,26 +61,173 @@ const SEO_COPY: Record<string, { h1: string; title: string; desc: string; tip: s
   },
 };
 
+const CATEGORY_FAQS: Record<SymbolCategoryId, Array<{ question: string; answer: string }>> = {
+  'tablero-auto': [
+    {
+      question: '¿Qué significa el color de las luces del tablero según la norma ISO 2575?',
+      answer: 'En ISO 2575, el color rojo indica riesgo crítico de seguridad o daño grave al motor y exige detenerse de forma segura; el ámbar o amarillo advierte una falla que debe diagnosticarse pronto en taller; el verde y el azul confirman funciones activas como luces bajas, luces altas o control crucero.',
+    },
+    {
+      question: '¿Cuáles testigos rojos obligan a detener el motor de inmediato?',
+      answer: 'La baja presión de aceite (F.01), el sobrecalentamiento del refrigerante (F.02), el fallo hidráulico del sistema de frenos (B.01) y la pérdida de dirección asistida (H.01) requieren detener el vehículo cuanto antes para evitar accidentes o averías irreversibles.',
+    },
+    {
+      question: '¿Puedo conducir si se enciende el Check Engine o la luz ABS en amarillo?',
+      answer: 'Si el Check Engine está fijo y el auto no tiembla ni pierde fuerza, puedes circular un trayecto corto hasta el taller. Si parpadea, detente para proteger el catalizador. Con luz ABS sola conservas frenos hidráulicos sin antibloqueo, pero si enciende junto al testigo rojo de frenos debes detenerte.',
+    },
+    {
+      question: '¿Cómo identifico una luz del tablero si no sé cómo se llama?',
+      answer: 'Abre el Decodificador Visual, elige Tablero del Auto y filtra por el color exacto que ves (rojo, ámbar, verde o azul) para comparar el pictograma sobre fondo oscuro y ver la acción recomendada.',
+    },
+  ],
+  'etiquetas-ropa': [
+    {
+      question: '¿En qué orden aparecen los 5 símbolos de una etiqueta de ropa ISO 3758?',
+      answer: 'El sistema ISO 3758 (GINETEX) mantiene siempre la misma secuencia: cubeta (lavado con agua), triángulo (blanqueado), cuadrado (secado), plancha (planchado) y círculo (limpieza profesional en seco o húmedo).',
+    },
+    {
+      question: '¿Qué significan las rayas debajo de la cubeta de lavado?',
+      answer: 'Sin rayas indica ciclo normal; una raya horizontal exige programa delicado o sintético con agitación y centrifugado reducidos; dos rayas exigen ciclo muy delicado para lana o seda con mínima acción mecánica.',
+    },
+    {
+      question: '¿Qué indican los puntos dentro de la plancha y la secadora?',
+      answer: 'Los puntos fijan la temperatura máxima permitida: en plancha, un punto equivale a 110 °C, dos puntos a 150 °C y tres puntos a 200 °C; en secadora, un punto indica temperatura baja (60 °C) y dos puntos temperatura normal (80 °C).',
+    },
+    {
+      question: '¿Qué significa cuando un símbolo de la etiqueta tiene una X encima?',
+      answer: 'Una cruz (X) sobre cualquier figura prohíbe esa operación por completo, porque puede encoger, deformar, quemar o decolorar la prenda de forma permanente.',
+    },
+  ],
+  electrodomesticos: [
+    {
+      question: '¿Cuál es la diferencia entre calor convencional y convección en el horno?',
+      answer: 'El calor convencional (dos líneas horizontales, IEC 60417-5016) calienta desde arriba y abajo sin ventilador y es ideal para bizcochos y masas en una sola bandeja. La convección (ventilador en círculo, IEC 60417-5017) reparte aire caliente homogéneo y permite hornear varias bandejas a la vez bajando unos 20 °C.',
+    },
+    {
+      question: '¿Qué modo del aire acondicionado quita la humedad gastando menos electricidad?',
+      answer: 'El modo Seco o Dry (ícono de gota de agua) trabaja con el compresor de forma intermitente y ventilador lento para condensar humedad ambiental en días bochornosos, consumiendo menos energía que el modo Frío intenso.',
+    },
+    {
+      question: '¿Qué significan la cubeta con I, la espiral y el candado en la lavadora?',
+      answer: 'La cubeta con línea I (IEC 60417-5126) corresponde al prelavado para ropa muy sucia, la espiral (IEC 60417-5130) controla el centrifugado en revoluciones por minuto y el candado (IEC 60417-5569) indica bloqueo infantil activo en el panel.',
+    },
+    {
+      question: '¿Qué precaución requiere el modo pirólisis del horno eléctrico?',
+      answer: 'La pirólisis acerca la cavidad a 500 °C para carbonizar grasa y bloquea la puerta automáticamente. Antes de iniciarla debes retirar bandejas y rejillas no aptas, limpiar restos grandes y no usar aerosoles desengrasantes.',
+    },
+  ],
+  'plasticos-reciclaje': [
+    {
+      question: '¿Cuál plástico del 1 al 7 es el más seguro para microondas?',
+      answer: 'El código 5 (PP, polipropileno) es el polímero doméstico más resistente al calor y libre de BPA. Aun así, confirma siempre que la base incluya el ícono de ondas de microondas y descarta táperes rayados o deformados.',
+    },
+    {
+      question: '¿Qué códigos de plástico debo evitar con calor o alimentos grasos?',
+      answer: 'Evita calentar envases número 3 (PVC, puede liberar plastificantes), número 6 (PS o unicel, puede migrar estireno con calor y grasas), número 1 (PET, diseñado para un solo uso frío) y número 7 sin certificación expresa libre de BPA.',
+    },
+    {
+      question: '¿El símbolo Punto Verde significa que el envase es reciclable?',
+      answer: 'No necesariamente. El Punto Verde (PRO Europe) acredita que la empresa envasadora financia un sistema integrado de gestión de residuos. Para saber si el material es reciclable busca el Anillo de Möbius (ISO 7000-1135) y el código de resina.',
+    },
+    {
+      question: '¿Qué garantiza el símbolo de la copa y el tenedor en un envase?',
+      answer: 'Regulado por el Reglamento (CE) 1935/2004, certifica que el material es apto para contacto directo con alimentos sin transferir sustancias tóxicas ni alterar olor o sabor en uso normal, aunque no reemplaza el ícono de microondas ni congelador.',
+    },
+  ],
+  'empaques-cosmeticos': [
+    {
+      question: '¿Qué significa el tarro abierto 6M, 12M o 24M (PAO) en cosméticos?',
+      answer: 'Bajo el Reglamento (CE) 1223/2009, el símbolo PAO (Period After Opening) señala cuántos meses sigue siendo seguro usar una crema, sérum o maquillaje una vez abierto por primera vez.',
+    },
+    {
+      question: '¿Cuál es la diferencia entre el tarro abierto PAO y el reloj de arena?',
+      answer: 'El reloj de arena marca una fecha límite de caducidad mínima incluso con el envase cerrado (obligatorio si la durabilidad es de 30 meses o menos). El PAO se utiliza cuando el producto cerrado supera los 30 meses de vida útil.',
+    },
+    {
+      question: '¿Qué significa el contenedor con ruedas tachado (RAEE / WEEE)?',
+      answer: 'Indica que el aparato eléctrico, electrónico o batería no puede tirarse a la basura doméstica común (Directiva 2012/19/UE) y debe entregarse en un punto limpio o tienda con recogida selectiva.',
+    },
+    {
+      question: '¿Qué indican la copa, el paraguas y las dos flechas en una caja de envío?',
+      answer: 'Son pictogramas logísticos de la norma ISO 780: la copa indica contenido frágil, el paraguas exige proteger de la lluvia y la humedad, y las dos flechas paralelas señalan la orientación vertical obligatoria (este lado hacia arriba).',
+    },
+  ],
+  'seguridad-iso': [
+    {
+      question: '¿Cómo se codifican las formas y colores en la norma ISO 7010?',
+      answer: 'ISO 7010 asigna cada función a una geometría fija: triángulo amarillo para advertencia de peligro (W), círculo rojo con barra diagonal para prohibición (P), círculo azul para uso obligatorio de protección (M), cuadrado rojo para equipos contra incendios (F) y cuadrado verde para evacuación y salvamento (E).',
+    },
+    {
+      question: '¿Qué significan las señales amarillas W012, W021 y W023?',
+      answer: 'W012 (rayo) advierte riesgo eléctrico de alta tensión, W021 (llama, equivalente a SGA GHS02) advierte material inflamable y W023 (tubos de ensayo sobre mano y metal, equivalente a GHS05) advierte sustancias corrosivas que queman piel y ojos.',
+    },
+    {
+      question: '¿Cómo distinguir rápidamente una señal de prohibición de una de obligación?',
+      answer: 'Ambas son circulares, pero las de prohibición llevan borde y barra diagonal rojos sobre fondo blanco (como P002 Prohibido fumar o P004 Prohibido el paso), mientras que las de obligación tienen fondo azul sólido con pictograma blanco (como M014 Uso obligatorio de casco).',
+    },
+    {
+      question: '¿Qué indican las señales verdes E001/E002 y E007 durante una emergencia?',
+      answer: 'E001 y E002 (persona avanzando hacia puerta abierta) señalan la ruta y salida de evacuación más segura hacia el exterior, mientras que E007 (cuatro flechas hacia un grupo) marca el punto de encuentro exterior donde reunirse para el conteo.',
+    },
+  ],
+};
+
 const meta = SEO_COPY[category.id];
-const itemListSchema = {
+const faqs = CATEGORY_FAQS[category.id];
+
+const categorySchema = {
   '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: meta.h1,
-  numberOfItems: symbols.length,
-  itemListElement: symbols.map((s, idx) => ({
-    '@type': 'ListItem',
-    position: idx + 1,
-    name: s.name,
-    url: `https://tusignificado.online/simbolo/${s.slug}/`,
-  })),
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Inicio',
+          item: `${SITE.url}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: category.name,
+          item: `${SITE.url}/categoria/${category.id}/`,
+        },
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      name: meta.h1,
+      numberOfItems: symbols.length,
+      itemListElement: symbols.map((s, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: s.name,
+        url: `${SITE.url}/simbolo/${s.slug}/`,
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
 };
 ---
 
-<BaseLayout title={meta.title} description={meta.desc} schemaJson={itemListSchema}>
+<BaseLayout title={meta.title} description={meta.desc} schemaJson={categorySchema}>
   <section class="ts-section" style="padding-top: 28px;">
     <div class="ts-container">
-      <nav aria-label="Ruta de navegación" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 14px;">
-        <a href="/">Inicio</a> / <a href="/simbolos/">Categorías</a> / <span>{category.shortName}</span>
+      <nav aria-label="Ruta de navegación" class="ts-breadcrumb">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>{category.name}</span>
       </nav>
 
       <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px;">
@@ -132,6 +282,37 @@ const itemListSchema = {
           </a>
         ))}
       </div>
+
+      <!-- Contextual Interactive Simulator Funnel -->
+      <section class="ts-cta-funnel" style="margin-top: 28px;">
+        <span class="ts-mono-badge ts-badge-warn">{funnel.badge}</span>
+        <h2 style="font-size: 1.3rem;">{funnel.heading}</h2>
+        <p style="margin: 0; font-size: 0.93rem; color: var(--ink-muted); max-width: 68ch;">{funnel.body}</p>
+        <div class="ts-cta-actions">
+          {funnel.links.map((link) => (
+            <a
+              href={link.href}
+              class={link.variant === 'primary' ? 'ts-btn-primary' : 'ts-btn-outline'}
+              style="font-size: 0.86rem; padding: 8px 14px;"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Visible Category FAQ matching FAQPage JSON-LD -->
+      <article class="ts-spec-card" style="margin-top: 22px;">
+        <h2 style="font-size: 1.25rem; margin-bottom: 14px;">Preguntas frecuentes sobre {category.name}</h2>
+        <div class="ts-faq-list">
+          {faqs.map((faq) => (
+            <div>
+              <h3 style="font-size: 0.98rem; margin-bottom: 4px;">{faq.question}</h3>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </article>
     </div>
   </section>
 </BaseLayout>

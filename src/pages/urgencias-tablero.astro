@@ -1,19 +1,109 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SymbolGlyph from '../components/SymbolGlyph';
+import { SITE } from '../config/site';
 import { getCriticalAutoSymbols } from '../data/symbols';
 
 const criticalLights = getCriticalAutoSymbols();
+const pageUrl = `${SITE.url}/urgencias-tablero/`;
+
+const urgenciasFaqs = [
+  {
+    question: '¿Qué debo hacer si se enciende una luz roja en el tablero mientras conduzco?',
+    answer: 'Reduce la velocidad sin maniobras bruscas, busca un lugar seguro fuera de la vía para detenerte y apaga el motor si corresponde a presión de aceite, temperatura del refrigerante o fallo hidráulico de frenos.',
+  },
+  {
+    question: '¿Cuáles son las 4 luces rojas más peligrosas para el motor y los frenos?',
+    answer: 'Bajo la norma ISO 2575, las cuatro alertas más críticas en marcha son la baja presión de aceite (F.01), el sobrecalentamiento del motor (F.02), el fallo del sistema de frenos (B.01) y la pérdida de dirección asistida (H.01).',
+  },
+  {
+    question: '¿Es normal que las luces rojas se enciendan al girar la llave antes de arrancar?',
+    answer: 'Sí. Al poner el contacto, el cuadro realiza una autoprueba de bombillas y sensores durante unos segundos. Todos los testigos rojos de avería deben apagarse al arrancar el motor y soltar el freno de mano.',
+  },
+  {
+    question: '¿Puedo llegar hasta el taller con la luz roja de batería o aceite encendida?',
+    answer: 'Con la luz roja de presión de aceite no debes conducir ni unos metros más porque el motor puede griparse. Con la luz roja de batería puedes desplazarte brevemente a un sitio seguro apagando consumos eléctricos, sabiendo que el auto se apagará cuando se agote la carga.',
+  },
+];
+
+const urgenciasSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Inicio',
+          item: `${SITE.url}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Tablero del Auto',
+          item: `${SITE.url}/categoria/tablero-auto/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Luces Rojas del Tablero',
+          item: pageUrl,
+        },
+      ],
+    },
+    {
+      '@type': 'Article',
+      headline: 'Luces Rojas del Tablero: Detén el Vehículo de Inmediato',
+      description:
+        'Guía de testigos rojos críticos del tablero del auto (ISO 2575). Descubre qué luces obligan a detener el motor de inmediato para evitar averías.',
+      inLanguage: 'es',
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-01-15',
+      dateModified: '2026-04-01',
+      author: {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: SITE.url,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: SITE.url,
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: urgenciasFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
+};
 ---
 
 <BaseLayout
   title="Luces Rojas del Tablero: Cuándo Detenerte | TuSignificado"
   description="Guía de testigos rojos críticos del tablero del auto (ISO 2575). Descubre qué luces obligan a detener el motor de inmediato para evitar averías."
+  schemaJson={urgenciasSchema}
 >
-  <section class="ts-section">
+  <section class="ts-section" style="padding-top: 28px;">
     <div class="ts-container">
+      <nav aria-label="Ruta de navegación" class="ts-breadcrumb">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="/categoria/tablero-auto/">Tablero del Auto</a>
+        <span aria-hidden="true">/</span>
+        <span>Luces Rojas</span>
+      </nav>
+
       <span class="ts-kicker" style="background: var(--crit-bg); color: var(--crit-fg); border-color: var(--crit-bd);">
-        Alerta roja · ISO 2575
+        Alerta roja · ISO 2575 · {criticalLights.length} testigos críticos
       </span>
       <h1 style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 10px;">
         Luces Rojas del Tablero: Detén el Vehículo de Inmediato
@@ -37,6 +127,38 @@ const criticalLights = getCriticalAutoSymbols();
           </a>
         ))}
       </div>
+
+      <section class="ts-cta-funnel" style="margin-top: 28px;">
+        <span class="ts-mono-badge ts-badge-warn">Práctica interactiva · ISO 2575</span>
+        <h2 style="font-size: 1.28rem;">Reconoce las luces del tablero antes de una emergencia</h2>
+        <p style="margin: 0; font-size: 0.93rem; color: var(--ink-muted); max-width: 68ch;">
+          Prueba el simulador de cuadro de instrumentos con quiz de 10 testigos o filtra cualquier luz amarilla, verde o
+          azul en el Decodificador Visual.
+        </p>
+        <div class="ts-cta-actions">
+          <a href="/simuladores/" class="ts-btn-primary" style="font-size: 0.86rem; padding: 8px 14px;">
+            Practicar en el Simulador de Tablero de Auto →
+          </a>
+          <a href="/guias/puedo-manejar-con-check-engine-o-abs/" class="ts-btn-outline" style="font-size: 0.86rem; padding: 8px 14px;">
+            Guía: Check Engine y ABS
+          </a>
+          <a href="/decodificador/" class="ts-btn-outline" style="font-size: 0.86rem; padding: 8px 14px;">
+            Abrir Decodificador Visual
+          </a>
+        </div>
+      </section>
+
+      <article class="ts-spec-card" style="margin-top: 22px;">
+        <h2 style="font-size: 1.25rem; margin-bottom: 14px;">Preguntas frecuentes sobre luces rojas del tablero</h2>
+        <div class="ts-faq-list">
+          {urgenciasFaqs.map((faq) => (
+            <div>
+              <h3 style="font-size: 0.98rem; margin-bottom: 4px;">{faq.question}</h3>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </article>
     </div>
   </section>
 </BaseLayout>

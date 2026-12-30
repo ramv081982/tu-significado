@@ -8,6 +8,14 @@ const guideSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Tablero del Auto', item: `${SITE.url}/categoria/tablero-auto/` },
+        { '@type': 'ListItem', position: 3, name: 'Check Engine y ABS', item: pageUrl },
+      ],
+    },
+    {
       '@type': 'Article',
       headline: '¿Puedo manejar con Check Engine o la luz ABS encendida? Guía 2026',
       description:
